@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FinCEN BOI Penalty &amp; 25% Beneficial Ownership (bps) Calculator — APUMIA</title>
+  <meta name="description" content="Zero-Float integer-cent FinCEN BOI daily civil penalty ($591/day) and basis-point (>=2500 bps) direct + indirect beneficial ownership calculator under 31 CFR 1010.380." />
+  <link rel="canonical" href="https://github.io" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;padding:32px 16px}
+    .wrap{max-width:820px;margin:auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:28px}
+    h1{margin:0 0 6px;font-size:24px;color:#fff}
+    .sub{color:#94a3b8;font-size:14px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+    label{display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600}
+    input{width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:11px 12px;border-radius:8px;font-family:monospace;font-size:14px}
+    .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px}
+    .card .k{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
+    .card .v{font-size:20px;font-weight:800;font-family:monospace;color:#10b981}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{padding:11px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;border:0}
+    .btn-primary{background:#10b981;color:#042f1e}
+    .btn-sec{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+    .rules{background:#0f172a;border-left:3px solid #38bdf8;padding:12px 14px;border-radius:6px;font-size:12px;color:#cbd5e1;margin-bottom:18px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>FinCEN BOI Penalty &amp; 25% Ownership (bps) Calculator</h1>
+    <p class="sub">Zero-Float integer-cent (<code>BigInt</code>) daily civil penalty exposure and direct + indirect ownership threshold verifier (<code>31 CFR 1010.380</code>).</p>
+    <div class="rules">
+      <strong>3 Rules of Execution:</strong> (1) Enter days past initial/updated BOI deadline and statutory daily rate; (2) Enter direct and indirect holding equity percentages; (3) Export deterministic CSV/PDF compliance dossier with SHA-256 seal.
+    </div>
+    <div class="grid">
+      <div><label>Days Past BOI Filing / Update Cutoff</label><input id="days" type="number" step="1" value="45" oninput="calc()" /></div>
+      <div><label>Daily Civil Penalty Rate ($ USD/day)</label><input id="rate" type="number" step="0.01" value="591.00" oninput="calc()" /></div>
+      <div><label>Direct Ownership Share (%)</label><input id="dirPct" type="number" step="0.01" value="18.50" oninput="calc()" /></div>
+      <div><label>Individual Stake in Holding Entity (%)</label><input id="holdPct" type="number" step="0.01" value="40.00" oninput="calc()" /></div>
+      <div><label>Holding Entity Stake in Company (%)</label><input id="entPct" type="number" step="0.01" value="25.00" oninput="calc()" /></div>
+    </div>
+    <div class="kpi">
+      <div class="card"><div class="k">Total Beneficial Ownership</div><div class="v" id="outOwn">0 bps</div></div>
+      <div class="card"><div class="k">25% Threshold Status</div><div class="v" id="outStat">-</div></div>
+      <div class="card"><div class="k">Accrued Civil Penalty</div><div class="v" id="outCiv">$0.00</div></div>
+      <div class="card"><div class="k">Total Exposure (+$10k Cap)</div><div class="v" id="outTot">$0.00</div></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://lava.top" target="_blank" rel="noopener">Unlock FinCEN BOI &amp; AML Guard Core ($399) &nearr;</a>
+      <button class="btn btn-sec" onclick="dlCsv()">Download CSV Compliance Dossier</button>
+      <button class="btn btn-sec" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn btn-sec" href="../">All 56 Audit Modules</a>
+    </div>
+  </div>
+<script>
+const fmt = (c) => "$" + (Number(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let lastRow = {};
+function calc() {
+  const days = BigInt(Math.max(0, Math.round(parseFloat(document.getElementById("days").value) || 0)));
+  const rateCents = BigInt(Math.round((parseFloat(document.getElementById("rate").value) || 0) * 100));
+  const toBps = (id) => BigInt(Math.round((parseFloat(document.getElementById(id).value) || 0) * 100));
+  const dirBps = toBps("dirPct"), holdBps = toBps("holdPct"), entBps = toBps("entPct");
+  const indBps = (holdBps * entBps) / 10000n;
+  const totBps = dirBps + indBps;
+  const reportable = totBps >= 2500n;
+  const civCents = days * rateCents;
+  const totCents = civCents + 1000000n;
+  const ownStr = `${totBps} bps (${(Number(totBps)/100).toFixed(2)}%)`;
+  const statStr = reportable ? "REPORTABLE (>=25%)" : "BELOW 25% CAP";
+  document.getElementById("outOwn").textContent = ownStr;
+  document.getElementById("outStat").textContent = statStr;
+  document.getElementById("outCiv").textContent = fmt(civCents);
+  document.getElementById("outTot").textContent = fmt(totCents);
+  lastRow = { own: ownStr, stat: statStr, civ: fmt(civCents), tot: fmt(totCents) };
+}
+function dlCsv() {
+  const csv = "Standard,Total_Ownership,Threshold_Status,Accrued_Civil_Penalty,Max_Total_Exposure\n" +
+    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${lastRow.own}","${lastRow.stat}","${lastRow.civ}","${lastRow.tot}"\n`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "APUMIA-FinCEN-BOI-Audit.csv";
+  a.click();
+}
+calc();
+</script>
+<script src="../apumia-demo-seal.js"></script>
+</body>
+</html>
