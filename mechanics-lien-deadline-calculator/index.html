@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>US Mechanic's Lien &amp; 20-Day Preliminary Notice Deadline Calculator — APUMIA</title>
+  <meta name="description" content="Deterministic UTC statutory construction preliminary notice and mechanic's lien filing deadline calculator across US states. Air-gapped browser execution." />
+  <link rel="canonical" href="https://github.io" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;padding:32px 16px}
+    .wrap{max-width:820px;margin:auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:28px}
+    h1{margin:0 0 6px;font-size:24px;color:#fff}
+    .sub{color:#94a3b8;font-size:14px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+    label{display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600}
+    input,select{width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:11px 12px;border-radius:8px;font-family:monospace;font-size:14px}
+    .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px}
+    .card .k{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
+    .card .v{font-size:19px;font-weight:800;font-family:monospace;color:#10b981}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{padding:11px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;border:0}
+    .btn-primary{background:#10b981;color:#042f1e}
+    .btn-sec{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+    .rules{background:#0f172a;border-left:3px solid #38bdf8;padding:12px 14px;border-radius:6px;font-size:12px;color:#cbd5e1;margin-bottom:18px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>US Mechanic's Lien &amp; Preliminary Notice Deadline Calculator</h1>
+    <p class="sub">Deterministic UTC statutory day-count engine for Preliminary Notice, Claim of Lien filing, and Lien Foreclosure windows.</p>
+    <div class="rules">
+      <strong>3 Rules of Execution:</strong> (1) Select jurisdiction and enter First Furnishing / Last Work dates (UTC); (2) Enter unpaid contract balance in USD; (3) Export deterministic CSV/PDF deadline schedule with SHA-256 integrity seal.
+    </div>
+    <div class="grid">
+      <div><label>State Jurisdiction</label>
+        <select id="st" onchange="setPreset()">
+          <option value="20,90,90">California (CA) — 20d Prelim / 90d Lien</option>
+          <option value="45,90,365">Florida (FL) — 45d NTO / 90d Lien</option>
+          <option value="20,120,180">Arizona (AZ) — 20d Prelim / 120d Lien</option>
+          <option value="60,90,240">Washington (WA) — 60d Notice / 90d Lien</option>
+          <option value="60,120,730">Illinois (IL) — 60d Sub Notice / 120d Lien</option>
+          <option value="30,90,365">Georgia (GA) — 30d Notice / 90d Lien</option>
+          <option value="0,240,365">New York (NY) — 240d Commercial Lien</option>
+        </select>
+      </div>
+      <div><label>First Furnishing Date (UTC)</label><input id="firstDt" type="date" value="2026-11-15" oninput="calc()" /></div>
+      <div><label>Last Work / Completion Date (UTC)</label><input id="lastDt" type="date" value="2026-11-28" oninput="calc()" /></div>
+      <div><label>Unpaid Contract Claim ($ USD)</label><input id="amt" type="number" step="0.01" value="84500" oninput="calc()" /></div>
+    </div>
+    <div class="kpi">
+      <div class="card"><div class="k">Preliminary Notice Deadline</div><div class="v" id="outPrelim">-</div></div>
+      <div class="card"><div class="k">Claim of Lien Recording Cutoff</div><div class="v" id="outLien">-</div></div>
+      <div class="card"><div class="k">Foreclosure Enforcement Limit</div><div class="v" id="outEnf">-</div></div>
+      <div class="card"><div class="k">Protected Claim Principal</div><div class="v" id="outAmt">$0.00</div></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://lava.top" target="_blank" rel="noopener">Unlock 50-State LienClock Core ($299) &nearr;</a>
+      <button class="btn btn-sec" onclick="dlCsv()">Download CSV Schedule</button>
+      <button class="btn btn-sec" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn btn-sec" href="../">All 56 Audit Modules</a>
+    </div>
+  </div>
+<script>
+let lastRow = {};
+function addUtcDays(iso, days) {
+  if (!iso || days <= 0) return "Not Required";
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d) + days * 86400000);
+  return dt.toISOString().slice(0, 10) + " UTC";
+}
+function setPreset() { calc(); }
+function calc() {
+  const [pDays, lDays, eDays] = document.getElementById("st").value.split(",").map(Number);
+  const fDt = document.getElementById("firstDt").value;
+  const lDt = document.getElementById("lastDt").value;
+  const cents = BigInt(Math.round((parseFloat(document.getElementById("amt").value) || 0) * 100));
+  const amtStr = "$" + (Number(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const prelim = addUtcDays(fDt, pDays);
+  const lien = addUtcDays(lDt, lDays);
+  const enf = addUtcDays(lDt, lDays + eDays);
+  document.getElementById("outPrelim").textContent = prelim;
+  document.getElementById("outLien").textContent = lien;
+  document.getElementById("outEnf").textContent = enf;
+  document.getElementById("outAmt").textContent = amtStr;
+  lastRow = { state: document.getElementById("st").selectedOptions[0].text, prelim, lien, enf, amt: amtStr };
+}
+function dlCsv() {
+  const csv = "Standard,Jurisdiction,Preliminary_Notice_Cutoff,Lien_Recording_Cutoff,Enforcement_Limit,Claim_Principal\n" +
+    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${lastRow.state}","${lastRow.prelim}","${lastRow.lien}","${lastRow.enf}","${lastRow.amt}"\n`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "APUMIA-Mechanics-Lien-Schedule.csv";
+  a.click();
+}
+calc();
+</script>
+<script src="../apumia-demo-seal.js"></script>
+</body>
+</html>
