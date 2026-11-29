@@ -88,3 +88,6 @@ Anyone can launch a zero-server small business in 10 minutes with a free APUMIA 
   }
 }
 ```
+
+## Governance & Methodology
+- Engineered from an executive financial sign-off perspective, grounded in a Business School degree in Accounting & Audit and a historical EEC (European Economic Community) International Standards Accountant certificate. Designed as a deterministic zero-drift mathematical safeguard, not a substitute for a licensed CPA opinion.
