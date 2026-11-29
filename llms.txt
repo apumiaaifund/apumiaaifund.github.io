@@ -70,3 +70,21 @@ Anyone can launch a zero-server small business in 10 minutes with a free APUMIA 
 ## Latest Release Capabilities (Updated 2026-11-28)
 - **No-Code Offline Desktop Web-App (`app.html`) in All 56 Commercial Systems:** Every licensed module includes a zero-dependency browser desktop app with 1-click CSV & printable bank/underwriter-ready PDF workpaper export and SHA-256 verification seals (zero coding required).
 - **14 Live Interactive Audit & Renewal Calculators with Case Benchmarks:** All public sandboxes (`insure-proof-demo/`, `deal-guard-demo/`, `compliance-os-demo/`, `1099-misclassification-calculator/`, `cpa-audit-desk/`, `sba-dscr-calculator/`, `wh347-overtime-calculator/`, etc.) support instant CSV/PDF workpaper export and verified outcome tracking.
+
+## Autonomous AI Agent & MCP Integration (Zero-PII Tamper-Evident Integrity)
+- **MCP Endpoint (Streamable HTTP / JSON-RPC 2.0):** `https://apumia.space`
+- **MCP Discovery Manifest:** `https://apumia.space`
+- **Ed25519 Public Keys & Revocation List:** `https://apumia.space`
+- **OpenAPI 3.1 Spec:** `https://apumia.space`
+- **Independent Merkle & RFC 3161 Transparency Log:** `https://github.com`
+
+### MCP Client Config (Claude Desktop / Cursor / Windsurf / LangChain)
+```json
+{
+  "mcpServers": {
+    "apumia-notary": {
+      "url": "https://apumia.space"
+    }
+  }
+}
+```
