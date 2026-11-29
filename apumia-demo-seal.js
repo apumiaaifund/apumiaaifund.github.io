@@ -26,7 +26,7 @@
     { href: "../fincen-boi-penalty-calculator/", label: "2. FinCEN BOI 25% & Penalty" },
     { href: "../stripe-merchant-fee-calculator/", label: "3. Merchant Fee (bps) Audit" },
     { href: "../sba-dscr-calculator/", label: "4. SBA 7(a) 1.25x DSCR Check" },
-    { href: "../cpa-audit-desk/", label: "Full CPA & SMB Audit Desk (56 Tools)" }
+    { href: "../cpa-audit-desk/", label: "CPA Multi-Client Desk ($199)" }
   ];
 
   function collectSnapshot() {
@@ -66,38 +66,43 @@
 
       const paramsHtml = snap.inputs.length
         ? '<div style="background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-family:monospace;font-size:11px;color:#cbd5e1">' +
-            '<div style="color:#94a3b8;font-weight:700;margin-bottom:4px;text-transform:uppercase">Reproducible Input Parameters (Bound to SHA-256):</div>' +
+            '<div style="color:#94a3b8;font-weight:700;margin-bottom:4px;text-transform:uppercase">Reproducible Input Parameters (Included in Fingerprint):</div>' +
             snap.inputs.map(i => `<div>&bull; ${i.name}: <b style="color:#fff">${i.val}</b></div>`).join("") +
           '</div>'
         : "";
 
       box.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
-          '<span style="font-weight:800;color:#38bdf8;letter-spacing:.5px">APUMIA UNIFIED AUDIT RECORD v1.0 &bull; W3C ED25519 SEAL</span>' +
+          '<span style="font-weight:800;color:#38bdf8;letter-spacing:.4px">TAMPER-EVIDENT CALCULATION RECORD &bull; v1.0</span>' +
           '<span style="background:#1e293b;padding:3px 9px;border-radius:6px;font-family:monospace;color:#10b981;font-size:11px">SHA-256: ' + hash + '</span>' +
         '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:10px;font-size:11px;color:#cbd5e1">' +
+          '<div style="background:#090d16;padding:8px 10px;border-radius:6px;border:1px solid #1e293b"><b style="color:#10b981">&#10003; Tamper-Evident:</b> Cryptographically sealed so numbers cannot be silently altered after issue.</div>' +
+          '<div style="background:#090d16;padding:8px 10px;border-radius:6px;border:1px solid #1e293b"><b style="color:#10b981">&#10003; 100% Zero-PII:</b> Client data never leaves your browser; only an anonymous hash is recorded.</div>' +
+          '<div style="background:#090d16;padding:8px 10px;border-radius:6px;border:1px solid #1e293b"><b style="color:#10b981">&#10003; Independently Verifiable:</b> Backed by Ed25519 signature &amp; public GitHub Merkle log.</div>' +
+        '</div>' +
         paramsHtml +
-        '<div id="apu-sig-box" style="background:#090d16;border:1px solid #10b98144;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-family:monospace;font-size:11px;color:#a7f3d0;word-break:break-all">Anchoring W3C DataIntegrityProof (eddsa-rdfc-2022) to apumia.space...</div>' +
-        '<div style="color:#94a3b8;margin-bottom:10px;word-break:break-all">Verify W3C Proof &amp; Signature: <a href="' + verifyUrl + '" target="_blank" style="color:#38bdf8">' + verifyUrl + '</a> &bull; Session Cohort: <code>' + uid + '</code> (' + visited.length + ' tools)</div>' +
+        '<div id="apu-sig-box" style="background:#090d16;border:1px solid #10b98144;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-family:monospace;font-size:11px;color:#a7f3d0;word-break:break-all">Signing tamper-evident record with Ed25519 key on apumia.space...</div>' +
+        '<div style="color:#94a3b8;margin-bottom:10px;word-break:break-all">Independent Verification Link: <a href="' + verifyUrl + '" target="_blank" style="color:#38bdf8">' + verifyUrl + '</a> &bull; <a href="https://github.com" target="_blank" style="color:#94a3b8">GitHub Merkle Log</a></div>' +
         '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
-          '<button id="apu-copy-link" style="padding:8px 13px;border:none;border-radius:7px;background:#10b981;color:#042f1e;font-weight:800;cursor:pointer;font-size:12px">Seal &amp; Copy W3C Proof Link for Bank / Counterparty</button>' +
+          '<button id="apu-copy-link" style="padding:8px 13px;border:none;border-radius:7px;background:#10b981;color:#042f1e;font-weight:800;cursor:pointer;font-size:12px">Copy Verification Link for Client / CPA / Lender</button>' +
         '</div>' +
         '<div class="no-print" style="border-top:1px solid #1e293b;padding-top:12px">' +
-          '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">Connected SMB Workflow &mdash; Continue to Next Module:</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">Run Next Audit Check in This Session:</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             chains.filter(c => !c.href.includes(path)).map(c =>
               '<a href="' + c.href + '" style="padding:6px 10px;background:#1e293b;color:#f8fafc;border-radius:6px;text-decoration:none;font-size:12px;border:1px solid #334155">' + c.label + ' &rarr;</a>'
             ).join("") +
           '</div>' +
         '</div>' +
-        '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #334155;font-size:11px;color:#94a3b8">Deterministic Integrity &amp; Calculation Record &mdash; preliminary calculation reproducible from listed inputs; Ed25519 signature &amp; SHA-256 verify mathematical consistency and UTC timestamp only (Zero-PII). Not an offer, statutory electronic signature, legal, or CPA opinion.</div>';
+        '<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #334155;font-size:11px;color:#94a3b8">Tamper-Evident Calculation Record &mdash; preliminary estimate reproducible from listed inputs; Ed25519 signature &amp; SHA-256 verify mathematical consistency and UTC timestamp only (Zero-PII). Not an offer, statutory signature, legal, or CPA opinion. Source: <a href="https://github.io" target="_blank" style="color:#38bdf8">apumiaaifund.github.io</a>.</div>';
 
       const btn = document.getElementById("apu-copy-link");
       if (btn) {
         btn.onclick = () => {
           refreshSeal(true);
           navigator.clipboard.writeText(verifyUrl).catch(() => {});
-          btn.textContent = "Ed25519 Sealed & Copied! Share with Counterparty";
+          btn.textContent = "Signed & Copied! Ready for Client / CPA / Lender";
           ping("funnel_2_pdf_seal");
         };
       }
@@ -116,7 +121,7 @@
           }).then(x => x.json()).catch(() => null);
           const sb = document.getElementById("apu-sig-box");
           if (sb && r && r.proof) {
-            sb.innerHTML = `W3C Cryptosuite: <b>${r.proof.cryptosuite}</b> &bull; Key: <b>${r.proof.verificationMethod}</b> &bull; UTC: <b>${r.record.anchored_at}</b><br/>Ed25519 Signature: <span style="color:#fff">${r.proof.proofValue}</span>`;
+            sb.innerHTML = `Standard: <b>W3C DataIntegrityProof (${r.proof.cryptosuite})</b> &bull; Key: <b>${r.proof.verificationMethod}</b> &bull; UTC: <b>${r.record.anchored_at}</b><br/>Ed25519 Signature: <span style="color:#fff">${r.proof.proofValue}</span>`;
           }
         })();
       }
