@@ -1,5 +1,11 @@
 (function () {
   const path = location.pathname.replace(/^\/|\/$/g, "") || "home";
+  let uid = "";
+  try {
+    uid = localStorage.getItem("apumia_uid") || "";
+    if (!uid) { uid = "apu_" + crypto.randomUUID().slice(0, 12); localStorage.setItem("apumia_uid", uid); }
+  } catch (e) {}
+
   const ping = (niche) => fetch("https://apumia.space", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -12,9 +18,8 @@
   if (!visited.includes(path)) {
     visited.push(path);
     try { localStorage.setItem("apumia_journey", JSON.stringify(visited)); } catch (e) {}
-    if (visited.length > 1) ping("platform_cross_tool_return");
+    if (visited.length > 1) ping("funnel_4_cross_tool");
   }
-  ping("platform_demo_view");
 
   const chains = [
     { href: "../section-179-depreciation-calculator/", label: "1. IRS Sec. 179 Tax Shield" },
@@ -42,12 +47,16 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const st = document.createElement("style");
+    st.textContent = "@media print{body{background:#fff!important;color:#000!important;padding:0!important}.wrap,#apumia-unified-record,.card{background:#fff!important;color:#000!important;border-color:#cbd5e1!important}.btns,.no-print,button{display:none!important}input,select{border:1px solid #94a3b8!important;color:#000!important;background:#f8fafc!important}}";
+    document.head.appendChild(st);
+
     const box = document.createElement("div");
     box.id = "apumia-unified-record";
     box.style.cssText = "max-width:820px;margin:18px auto;padding:18px 20px;background:#0f172a;border:1px solid #38bdf855;border-radius:12px;font-family:system-ui,-apple-system,sans-serif;color:#e2e8f0;font-size:13px";
     document.body.appendChild(box);
 
-    let timer = null;
+    let timer = null, calcTracked = false;
     async function refreshSeal(anchorNow) {
       const snap = collectSnapshot();
       const canonical = JSON.stringify(snap);
@@ -69,11 +78,11 @@
         '</div>' +
         paramsHtml +
         '<div id="apu-sig-box" style="background:#090d16;border:1px solid #10b98144;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-family:monospace;font-size:11px;color:#a7f3d0;word-break:break-all">Anchoring W3C DataIntegrityProof (eddsa-rdfc-2022) to apumia.space...</div>' +
-        '<div style="color:#94a3b8;margin-bottom:10px;word-break:break-all">Verify W3C Proof &amp; Signature: <a href="' + verifyUrl + '" target="_blank" style="color:#38bdf8">' + verifyUrl + '</a> &bull; <a href="https://apumia.space" target="_blank" style="color:#94a3b8">Public Key (JSON)</a></div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<div style="color:#94a3b8;margin-bottom:10px;word-break:break-all">Verify W3C Proof &amp; Signature: <a href="' + verifyUrl + '" target="_blank" style="color:#38bdf8">' + verifyUrl + '</a> &bull; Session Cohort: <code>' + uid + '</code> (' + visited.length + ' tools)</div>' +
+        '<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
           '<button id="apu-copy-link" style="padding:8px 13px;border:none;border-radius:7px;background:#10b981;color:#042f1e;font-weight:800;cursor:pointer;font-size:12px">Seal &amp; Copy W3C Proof Link for Bank / Counterparty</button>' +
         '</div>' +
-        '<div style="border-top:1px solid #1e293b;padding-top:12px">' +
+        '<div class="no-print" style="border-top:1px solid #1e293b;padding-top:12px">' +
           '<div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:8px">Connected SMB Workflow &mdash; Continue to Next Module:</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             chains.filter(c => !c.href.includes(path)).map(c =>
@@ -89,7 +98,7 @@
           refreshSeal(true);
           navigator.clipboard.writeText(verifyUrl).catch(() => {});
           btn.textContent = "Ed25519 Sealed & Copied! Share with Counterparty";
-          ping("platform_shared_to_counterparty");
+          ping("funnel_2_pdf_seal");
         };
       }
 
@@ -114,7 +123,20 @@
     }
 
     refreshSeal(true);
-    document.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => refreshSeal(false), 300); });
-    document.addEventListener("change", () => refreshSeal(true));
+    window.addEventListener("beforeprint", () => { refreshSeal(true); ping("funnel_2_pdf_seal"); });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (a && a.href && a.href.includes("lava.top")) ping("funnel_3_checkout_click");
+      if (e.target.closest("button") && /csv/i.test(e.target.textContent)) ping("funnel_2_pdf_seal");
+    });
+    document.addEventListener("input", () => {
+      if (!calcTracked) { calcTracked = true; ping("funnel_1_calc"); }
+      clearTimeout(timer);
+      timer = setTimeout(() => refreshSeal(false), 300);
+    });
+    document.addEventListener("change", () => {
+      if (!calcTracked) { calcTracked = true; ping("funnel_1_calc"); }
+      refreshSeal(true);
+    });
   });
 })();
