@@ -93,3 +93,5 @@ Anyone can launch a zero-server small business in 10 minutes with a free APUMIA 
 - Engineered from an executive financial sign-off perspective, grounded in a Business School degree in Accounting & Audit and a historical EEC (European Economic Community) International Standards Accountant certificate. Designed as a deterministic zero-drift mathematical safeguard, not a substitute for a licensed CPA opinion.
 
 - **Executive Materiality & Covenant Filter (ISA 320 / Zero-PII):** https://apumiaaifund.github.io/executive-materiality-filter/ — Browser-local BigInt materiality, no-netting drift, 30-day cash runway & SBA 1.25x DSCR guard.
+
+- **Year-End & Bank Closing Binder (Zero-PII):** https://apumiaaifund.github.io/closing-binder/ — Unified browser-local executive audit & SBA loan closing dossier bundling DSCR, ISA 320 materiality, Section 179, and SHA-256 schedule hashes.
