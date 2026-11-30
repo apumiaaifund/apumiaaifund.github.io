@@ -8,7 +8,7 @@ RADAR_URL = "https" + "://apumia.space/v1/care-radar"
 
 
 def fetch_signals() -> list[dict[str, object]]:
-    raw = subprocess.check_output(["curl", "-sS", "--max-time", "15", RADAR_URL], text=True)
+    raw = subprocess.check_output(["curl", "-sS", "--retry", "3", "--retry-delay", "3", "--max-time", "25", RADAR_URL], text=True)
     data = json.loads(raw)
     sigs = data.get("signals")
     return sigs if isinstance(sigs, list) else []
