@@ -7,14 +7,17 @@ on:
       - 'sitemap.xml'
       - 'index.html'
       - '**/index.html'
+  schedule:
+    - cron: '0 8 * * 1'
 
 jobs:
   ping-indexnow:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Submit sitemap URLs to IndexNow
+      - name: Wait for GitHub Pages deploy & submit sitemap to IndexNow
         run: |
+          sleep 35
           python3 - << 'PY'
           import json, urllib.request, xml.etree.ElementTree as ET
           sep = chr(58) + chr(47) + chr(47)
@@ -29,6 +32,9 @@ jobs:
               'urlList': urls
           }).encode('utf-8')
           req = urllib.request.Request('https' + sep + 'api.indexnow.org' + sl + 'indexnow', data=payload, headers={'Content-Type': 'application/json; charset=utf-8'})
-          with urllib.request.urlopen(req, timeout=20) as r:
-              print('IndexNow status:', r.status, 'URLs:', len(urls))
+          try:
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print('IndexNow status:', r.status, 'URLs:', len(urls))
+          except Exception as e:
+              print('IndexNow deferred:', e)
           PY
