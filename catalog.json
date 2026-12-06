@@ -409,6 +409,13 @@
         "index.html"
       ],
       "context": "index.html"
+    },
+    "d6bcb10e-eff7-4925-bdbd-bf4f2e789455": {
+      "uuid": "d6bcb10e-eff7-4925-bdbd-bf4f2e789455",
+      "price_usd": 4900,
+      "title": "APUMIA Institutional Rust Treasury & Clearing Suite — Air-Gapped Zero-Float",
+      "url": "https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455",
+      "context": "128-bit integer-cent (i128) institutional clearing, reserve & haircut conservation engine (#![forbid(unsafe_code)], air-gapped)."
     }
   }
 }
