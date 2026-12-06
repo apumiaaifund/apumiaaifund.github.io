@@ -415,6 +415,13 @@
       "title": "APUMIA Audit & Compliance Starter Pack",
       "url": "https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5",
       "context": "Zero-Float CLI + Offline Browser PDF/CSV Audit Exporter + SHA-256 Ed25519 Proof Seal."
+    },
+    "6e67f08e-07d1-49ad-a7c5-07fdfb546989": {
+      "uuid": "6e67f08e-07d1-49ad-a7c5-07fdfb546989",
+      "price_usd": 149,
+      "title": "APUMIA Zero-Float MCP & DocGen Suite",
+      "url": "https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989",
+      "context": "Automated batch JSON-to-PDF/XLSX generation, Streamable HTTP MCP gateway, and W3C Ed25519 DataIntegrityProof audit sealing."
     }
   }
 }
