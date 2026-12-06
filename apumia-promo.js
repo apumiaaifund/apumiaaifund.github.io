@@ -1,21 +1,21 @@
 (function () {
-  const DEADLINE = new Date("2026-11-29T23:59:59Z").getTime();
-  const PROMO_CODE = "0OPJDP";
+  const LAVA_SUITE_URL = "https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989";
   const DEALS_URL = "https://apumiaaifund.github.io/deals/";
+  const BOT_URL = "https://t.me/LRadar_AI_bot";
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const isMainOrDeals = path === "/" || path === "/index.html" || path.startsWith("/deals");
-  const SANDBOX_ID = isMainOrDeals ? "main-storefront" : path.replace(/^\//, "");
+  const SANDBOX_ID = isMainOrDeals ? "main-storefront" : path.replace(/^\//, "").replace(/[^a-zA-Z0-9_-]/g, "_");
 
   const params = new URLSearchParams(window.location.search);
   const ref = params.get("ref") || params.get("partner") || localStorage.getItem("apumia_ref");
   if (ref) localStorage.setItem("apumia_ref", ref);
 
   function decorateLinks() {
-    document.querySelectorAll("a[href*=\"/deals\"]").forEach((link) => {
+    document.querySelectorAll('a[href*="/deals"]').forEach((link) => {
       try {
         const url = new URL(link.href);
         url.searchParams.set("utm_source", isMainOrDeals ? "storefront" : "sandbox");
-        url.searchParams.set("utm_campaign", "thanksgiving_2026");
+        url.searchParams.set("utm_medium", "web_portal");
         url.searchParams.set("utm_content", SANDBOX_ID);
         if (ref) url.searchParams.set("ref", ref);
         link.href = url.toString();
@@ -28,37 +28,19 @@
 
   const bar = document.createElement("div");
   bar.id = "apumia-promo-bar";
-  bar.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;border-top:1px solid #334155;padding:10px 16px;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;font-size:13px;box-shadow:0 -4px 20px rgba(0,0,0,0.4);";
+  bar.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#0f172a;color:#f8fafc;border-top:1px solid #334155;padding:10px 16px;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;font-size:13px;box-shadow:0 -4px 20px rgba(0,0,0,0.45);";
 
-  const targetUrl = new URL(DEALS_URL);
-  targetUrl.searchParams.set("utm_source", "sandbox");
-  targetUrl.searchParams.set("utm_campaign", "thanksgiving_2026");
-  targetUrl.searchParams.set("utm_content", SANDBOX_ID);
-  if (ref) targetUrl.searchParams.set("ref", ref);
+  const botLink = BOT_URL + "?start=calc_" + encodeURIComponent(SANDBOX_ID.slice(0, 32));
+  const suiteUrl = new URL(LAVA_SUITE_URL);
+  suiteUrl.searchParams.set("utm_source", "sandbox");
+  suiteUrl.searchParams.set("utm_content", SANDBOX_ID);
+  if (ref) suiteUrl.searchParams.set("ref", ref);
 
-  bar.innerHTML = "<span>🔥 <b>Thanksgiving Deal:</b> All 27 Kits Bundle — <b>$2,490</b> (Save $2,433) | Ends in <b id=\"apumia-timer\">--:--:--</b></span>" +
-    "<button id=\"apumia-copy-btn\" style=\"background:#1e293b;color:#38bdf8;border:1px dashed #38bdf8;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:600;\">Code: " + PROMO_CODE + " (15% OFF) 📋</button>" +
-    "<a href=\"" + targetUrl.toString() + "\" target=\"_blank\" style=\"background:#2563eb;color:#fff;text-decoration:none;padding:6px 14px;border-radius:6px;font-weight:600;\">Claim Bundle →</a>";
+  bar.innerHTML =
+    "<span>🛡️ <b>APUMIA Enterprise Engine:</b> Export Certified PDF/XLSX &amp; Ed25519 Seal — <b>$149</b></span>" +
+    "<a href=\"" + suiteUrl.toString() + "\" target=\"_blank\" rel=\"noopener\" style=\"background:#2563eb;color:#fff;text-decoration:none;padding:6px 14px;border-radius:6px;font-weight:600;\">Get MCP &amp; DocGen ($149) →</a>" +
+    "<a href=\"" + botLink + "\" target=\"_blank\" rel=\"noopener\" style=\"background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;padding:5px 12px;border-radius:6px;font-weight:600;\">Free AI Audit Bot ↗</a>";
 
   document.body.appendChild(bar);
-  document.body.style.paddingBottom = "56px";
-
-  document.getElementById("apumia-copy-btn").addEventListener("click", function () {
-    navigator.clipboard.writeText(PROMO_CODE);
-    this.textContent = "Copied: " + PROMO_CODE + " ✅";
-    setTimeout(() => { this.textContent = "Code: " + PROMO_CODE + " (15% OFF) 📋"; }, 2000);
-  });
-
-  function updateTimer() {
-    const diff = DEADLINE - Date.now();
-    if (diff <= 0) { bar.remove(); return; }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    document.getElementById("apumia-timer").textContent =
-      d + "d " + String(h).padStart(2, "0") + "h " + String(m).padStart(2, "0") + "m " + String(s).padStart(2, "0") + "s";
-  }
-  updateTimer();
-  setInterval(updateTimer, 1000);
+  document.body.style.paddingBottom = "58px";
 })();
