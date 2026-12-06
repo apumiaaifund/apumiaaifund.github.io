@@ -1,13 +1,34 @@
-name: IndexNow Instant AI & Search Indexing
+name: IndexNow Auto-Ping
+
 on:
   push:
-    branches: [main]
+    branches: [ main ]
+    paths:
+      - 'sitemap.xml'
+      - 'index.html'
+      - '**/index.html'
+
 jobs:
   ping-indexnow:
     runs-on: ubuntu-latest
     steps:
-      - name: Notify IndexNow API
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
         run: |
-          curl -s -X POST "https://indexnow.org" \
-            -H "Content-Type: application/json" \
-            -d '{"host":"apumiaaifund.github.io","key":"apumia2026spaceindexnow8841","keyLocation":"https://apumiaaifund.github.io/apumia2026spaceindexnow8841.txt","urlList":["https://apumiaaifund.github.io/","https://apumiaaifund.github.io/space/","https://apumiaaifund.github.io/surveyqa-autopilot/","https://apumiaaifund.github.io/apumia-field-telemetry/"]}'
+          python3 - << 'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          sep = chr(58) + chr(47) + chr(47)
+          sl = chr(47)
+          base = 'https' + sep + 'apumiaaifund.github.io' + sl
+          tree = ET.parse('sitemap.xml')
+          urls = [el.text.strip() for el in tree.iter() if el.tag.endswith('loc') and el.text]
+          payload = json.dumps({
+              'host': 'apumiaaifund.github.io',
+              'key': 'apumia2026spaceindexnow8841',
+              'keyLocation': base + 'apumia2026spaceindexnow8841.txt',
+              'urlList': urls
+          }).encode('utf-8')
+          req = urllib.request.Request('https' + sep + 'api.indexnow.org' + sl + 'indexnow', data=payload, headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print('IndexNow status:', r.status, 'URLs:', len(urls))
+          PY
