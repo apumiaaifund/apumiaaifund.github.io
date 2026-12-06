@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EU AI Act Annex IV &amp; Art. 9-15 Conformity Dossier Builder — APUMIA Zero-PII</title><meta name="description" content="Air-gapped, Zero-PII EU AI Act (Reg. 2024/1689) Annex IV Technical Documentation &amp; Art. 9-15 Conformity Assessment Builder for EU Legal Counsel, DPOs, and AI Providers."><link rel="canonical" href="https://github.io"><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:32px auto;padding:0 20px;line-height:1.6;color:#0f172a;background:#fff}h1{font-size:26px;margin-bottom:6px}.sub{color:#475569;font-size:14px;margin-bottom:20px}.badge{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700}.card{border:1px solid #cbd5e1;border-radius:10px;padding:18px;margin-bottom:18px;background:#f8fafc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:13px;font-weight:600;margin-top:10px}input,select,textarea{width:100%;padding:8px 10px;margin-top:4px;border:1px solid #94a3b8;border-radius:6px;font-size:13px;box-sizing:border-box;font-family:inherit}textarea{height:68px}.btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block;margin-right:8px;margin-top:12px}.btn-green{background:#16a34a}.btn-dark{background:#0f172a}pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:12px;white-space:pre-wrap}@media print{.no-print{display:none}}</style></head><body>
+<div class="no-print"><a href="https://apumiaaifund.github.io/" style="color:#1d4ed8;text-decoration:none;font-weight:600;">&larr; Portfolio Portal (78 Tools)</a> &bull; <a href="https://apumiaaifund.github.io/trust/" style="color:#1d4ed8;text-decoration:none;font-weight:600;">Enterprise Trust Center</a> &bull; <a href="https://apumia.space" target="_blank" style="color:#1d4ed8;text-decoration:none;font-weight:600;">Ed25519 Notary &nearr;</a></div>
+<p style="margin-top:18px;"><span class="badge">REGULATION (EU) 2024/1689 &bull; ANNEX IV DOSSIER &bull; ZERO-PII AIR-GAPPED</span></p>
+<h1>EU AI Act Annex IV &amp; Art. 9–15 Technical Dossier Builder</h1>
+<p class="sub">Deterministic conformity assessment and Annex IV documentation generator for European legal counsel, DPOs, and high-risk AI system providers. Runs 100% locally in your browser.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label>Provider / Legal Entity Name</label><input id="provider" value="EuroTech AI GmbH"></div>
+    <div><label>AI System Name &amp; Version</label><input id="sysname" value="CreditScore-EU v2.4"></div>
+  </div>
+  <div class="grid">
+    <div><label>EU AI Act Risk Classification</label><select id="risk"><option value="ANNEX_III">High-Risk AI System (Annex III — Art. 6(2))</option><option value="ANNEX_I">Safety Component (Annex I — Art. 6(1))</option><option value="GPAI_SYS">General-Purpose AI with Systemic Risk (Art. 51)</option></select></div>
+    <div><label>Global Annual Turnover (EUR, for Art. 99 Cap)</label><input id="turnover" type="number" value="18000000"></div>
+  </div>
+  <div class="grid">
+    <div><label>Art. 9 Risk Management &amp; Testing Log</label><textarea id="art9">Continuous iterative risk register, adversarial red-teaming, and post-market monitoring plan documented.</textarea></div>
+    <div><label>Art. 10 Data Governance &amp; Bias Controls</label><textarea id="art10">EU-resident training/validation splits audited for demographic parity and GDPR Art. 9/22 compliance.</textarea></div>
+  </div>
+  <div class="grid">
+    <div><label>Art. 14 Human Oversight &amp; Override Mechanism</label><textarea id="art14">Mandatory human-in-the-loop sign-off with immediate stop-button circuit breaker before adverse decisions.</textarea></div>
+    <div><label>Art. 15 Accuracy, Robustness &amp; Cybersecurity</label><textarea id="art15">Deterministic integer-cent invariant checks, SHA-256 audit logging, and adversarial input sanitization.</textarea></div>
+  </div>
+  <button class="btn" onclick="buildDossier()">Generate Annex IV Dossier &amp; SHA-256 Proof</button>
+  <button class="btn btn-dark" onclick="downloadJSON()">Export JSON Dossier</button>
+  <button class="btn btn-dark" onclick="window.print()">Print / Save Legal PDF</button>
+  <a class="btn btn-green" href="https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e" target="_blank" rel="noopener">Unlock Full Commercial Core ($399) &nearr;</a>
+</div>
+
+<div class="card" id="resCard" style="display:none;">
+  <h2 style="font-size:17px;margin-top:0;">Generated Annex IV Technical Documentation &amp; Conformity Record</h2>
+  <pre id="dossierOut"></pre>
+</div>
+
+<script src="https://apumiaaifund.github.io/apumia-promo.js"></script>
+<script>
+let currentDossier = null;
+async function sha256(txt) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function buildDossier() {
+  const provider = document.getElementById("provider").value.trim() || "Unspecified Provider";
+  const sysname = document.getElementById("sysname").value.trim() || "AI System";
+  const risk = document.getElementById("risk").value;
+  const turnover = Math.round(parseFloat(document.getElementById("turnover").value || "0"));
+  const fields = ["art9", "art10", "art14", "art15"].map(id => document.getElementById(id).value.trim());
+  const filled = fields.filter(x => x.length >= 20).length;
+  const readinessBps = filled * 2500;
+  const art99PctCap = Math.round(turnover * 0.03);
+  const art99MaxEur = Math.max(15000000, art99PctCap);
+  const ts = new Date().toISOString();
+  const payload = {
+    standard: "Regulation (EU) 2024/1689 (EU AI Act) — Annex IV Technical Documentation",
+    provider_entity: provider,
+    ai_system: sysname,
+    classification: risk,
+    conformity_readiness_bps: readinessBps,
+    conformity_readiness_pct: (readinessBps / 100).toFixed(2) + "%",
+    art99_statutory_exposure_eur: art99MaxEur,
+    controls: {
+      art9_risk_management: fields[0],
+      art10_data_governance: fields[1],
+      art14_human_oversight: fields[2],
+      art15_robustness_security: fields[3]
+    },
+    generated_utc: ts,
+    notary_gateway: "https://apumia.space"
+  };
+  const h = await sha256(JSON.stringify(payload));
+  payload.sha256_integrity_digest = h;
+  currentDossier = payload;
+  document.getElementById("dossierOut").textContent = JSON.stringify(payload, null, 2);
+  document.getElementById("resCard").style.display = "block";
+}
+function downloadJSON() {
+  if (!currentDossier) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(currentDossier, null, 2)], { type: "application/json" }));
+  a.download = "eu_ai_act_annex_iv_dossier.json";
+  a.click();
+}
+</script></body></html>

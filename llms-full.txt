@@ -36,4 +36,4 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 ## Institutional Enterprise Flagship
 - Institutional Flagship ($4,900 — Air-Gapped Rust 2021 i128 Treasury & Clearing Suite, #![forbid(unsafe_code)]): https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455
 - EU Legal & Compliance Engine ($399 — EU AI Act Art. 9-15 Conformity Assessment & Technical Dossier Generator): https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e
-- Enterprise Trust & Security Center (Zero-PII, i128 Math, Procurement Memos): https://github.io
+- Enterprise Trust & Security Center (Zero-PII, i128 Math, Procurement Memos): https://github.io- EU AI Act Annex IV & Art. 9-15 Legal Dossier Builder (Interactive Zero-PII Sandbox): https://github.io
