@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APUMIA Enterprise Trust Center — Security, Zero-PII &amp; Procurement</title><meta name="description" content="Enterprise CISO &amp; Legal Due Diligence Center for APUMIA Deterministic Rust &amp; Compliance Engines: Zero-PII, i128 Zero-Float Math, W3C Ed25519 Provenance, and Procurement Justification."><link rel="canonical" href="https://github.io"><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:880px;margin:36px auto;padding:0 20px;line-height:1.65;color:#0f172a;background:#fff}h1{font-size:28px;margin-bottom:6px}h2{font-size:19px;margin-top:28px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}.badge{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.card{border:1px solid #cbd5e1;border-radius:10px;padding:16px;background:#f8fafc}.card h3{margin:0 0 8px 0;font-size:16px}.btn{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:600;font-size:13px;border:none;cursor:pointer}.btn-green{background:#16a34a}.btn-dark{background:#0f172a}textarea{width:100%;height:175px;font-family:ui-monospace,monospace;font-size:12px;padding:12px;border:1px solid #94a3b8;border-radius:8px;box-sizing:border-box;background:#f8fafc}.links a{color:#1d4ed8;text-decoration:none;margin-right:14px;font-weight:600;font-size:14px}</style></head><body>
+<div class="links"><a href="https://apumiaaifund.github.io/">&larr; Portfolio Portal (78 Tools)</a><a href="https://apumia.space" target="_blank">Ed25519 Proof Registry &nearr;</a><a href="https://apumia.space/.well-known/mcp.json" target="_blank">MCP Schema &nearr;</a><a href="https://apumia.space/.well-known/openapi.json" target="_blank">OpenAPI 3.1 &nearr;</a></div>
+<p style="margin-top:20px;"><span class="badge">ENTERPRISE DUE DILIGENCE &bull; ZERO-PII &bull; DETERMINISTIC RUST &amp; PYTHON</span></p>
+<h1>APUMIA Enterprise Trust &amp; Security Center</h1>
+<p>Architectural, cryptographic, and procurement documentation for CISO, Legal, Risk, and Treasury teams evaluating APUMIA deterministic compliance and clearing engines.</p>
+
+<h2>1. Five Pillars of Institutional Assurance</h2>
+<div class="grid">
+  <div class="card"><h3>1. Strict Zero-PII &amp; Air-Gapped Execution</h3><p>All calculations execute locally inside the client browser or air-gapped server environment. Raw financial, payroll, or legal payloads are never transmitted to APUMIA servers.</p></div>
+  <div class="card"><h3>2. IEEE 754 Float-Drift Elimination</h3><p>Financial, tax, and clearing invariants run strictly in 128-bit integer cents (<code>i128</code>), basis points (<code>bps</code>), or 28-digit fixed-point <code>Decimal</code> arithmetic.</p></div>
+  <div class="card"><h3>3. Memory Safety &amp; Zero External Crates</h3><p>Institutional Rust cores enforce <code>#![forbid(unsafe_code)]</code> with zero third-party crate dependencies, eliminating supply-chain attack vectors.</p></div>
+  <div class="card"><h3>4. W3C Ed25519 Cryptographic Provenance</h3><p>Audit snapshots and release digests can be anchored via SHA-256 only into the <a href="https://apumia.space" target="_blank">Notary AI D1 Hash-Chain Ledger</a> with public Ed25519 verification.</p></div>
+  <div class="card"><h3>5. Perpetual Commercial Source License</h3><p>Commercial buyers receive perpetual internal enterprise usage rights, full clean-architecture source code, and automated verification test suites.</p></div>
+  <div class="card"><h3>6. Real-Time Regulatory Alignment</h3><p>Engine rules map directly to US Federal Register, SEC EDGAR, SBA SOP 50 10, IRS, and EU AI Act / CBAM statutory thresholds via <code>@LRadar_AI_bot</code>.</p></div>
+</div>
+
+<h2>2. Executive Justification &amp; Procurement One-Pager</h2>
+<p>Select your target tier below and copy a ready-to-send justification memo for your CISO, CFO, or Procurement desk:</p>
+<div style="margin-bottom:10px;">
+  <button class="btn btn-green" onclick="setMemo(0)">Starter Audit Pack ($29)</button>
+  <button class="btn" onclick="setMemo(1)">MCP &amp; DocGen Suite ($149)</button>
+  <button class="btn" onclick="setMemo(2)">EU AI Act Legal Dossier ($399)</button>
+  <button class="btn btn-dark" onclick="setMemo(3)">Institutional Rust Treasury ($4,900)</button>
+</div>
+<textarea id="memoBox" readonly></textarea>
+<div style="margin-top:10px;">
+  <button class="btn btn-dark" id="copyBtn" onclick="copyMemo()">Copy Procurement Memo</button>
+  <a id="buyLink" class="btn btn-green" href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" rel="noopener" style="margin-left:8px;">Proceed to Checkout &nearr;</a>
+</div>
+
+<p style="font-size:12px;color:#64748b;margin-top:32px;">Regulatory &amp; Procurement Desk: @LRadar_AI_bot &bull; Disclaimer: Informative deterministic calculation and cryptographic integrity software; not formal legal, tax, or CPA advice.</p>
+<script>
+const MEMOS = [
+  { url: "https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5", text: "SUBJECT: Procurement Request — APUMIA Zero-Float Audit & Compliance Starter Pack ($29 One-Time)
+
+1. Business Need: Eliminate spreadsheet floating-point drift and standardize bank-ready PDF/CSV compliance schedules (SBA DSCR, IRS 1099, EU AI Act) with SHA-256 integrity proofs.
+2. Security Posture: 100% air-gapped local execution (Zero-PII), stdlib-only Python CLI + offline browser exporter.
+3. Cost & Licensing: $29 one-time perpetual commercial license (instant checkout via Lava.top)." },
+  { url: "https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989", text: "SUBJECT: Procurement Request — APUMIA Zero-Float MCP & DocGen Suite ($149 One-Time)
+
+1. Business Need: Automate deterministic JSON-to-PDF/XLSX audit document generation and connect internal AI agents to W3C Ed25519 proof verification (apumia.space/mcp).
+2. Security Posture: Zero-PII SHA-256 hash-only anchoring, reproducible integer-cent math, full source access.
+3. Cost & Licensing: $149 one-time perpetual commercial license." },
+  { url: "https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e", text: "SUBJECT: Compliance Budget Approval — EU AI Act Art. 9-15 Conformity & Technical Dossier Engine ($399)
+
+1. Regulatory Risk Mitigation: EU AI Act Art. 99 penalties reach up to EUR 35M or 7% of global turnover. This deterministic engine automates Art. 9-15 & NIST AI RMF 1.0 technical dossier verification.
+2. Security Posture: Air-gapped local execution; zero confidential model or client data leaves our perimeter.
+3. Cost & Licensing: $399 one-time perpetual commercial license." },
+  { url: "https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455", text: "SUBJECT: Institutional Architecture Approval — APUMIA Rust Treasury & Clearing Suite ($4,900)
+
+1. Risk & Clearing Invariants: Enforces 128-bit integer-cent (i128) & basis-point reserve/haircut conservation with sub-millisecond HALT_BREACH circuit breakers.
+2. CISO & Supply-Chain Audit: Written in Rust 2021 with #![forbid(unsafe_code)] and ZERO external crate dependencies; delivered air-gapped with SHA-256 & Ed25519 provenance.
+3. Cost & Licensing: $4,900 one-time perpetual institutional license. Procurement support: @LRadar_AI_bot." }
+];
+function setMemo(i) {
+  document.getElementById("memoBox").value = MEMOS[i].text;
+  document.getElementById("buyLink").href = MEMOS[i].url;
+}
+function copyMemo() {
+  navigator.clipboard.writeText(document.getElementById("memoBox").value);
+  const b = document.getElementById("copyBtn");
+  b.textContent = "Copied to Clipboard ✅";
+  setTimeout(() => { b.textContent = "Copy Procurement Memo"; }, 2000);
+}
+setMemo(0);
+</script></body></html>
