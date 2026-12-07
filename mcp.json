@@ -1,54 +1,252 @@
 {
-  "schema": "apumia-mcp-registry/1.0",
-  "mission": "Co-creating clarity of attention and household prosperity",
-  "servers": [
+  "mcp_version": "2024-11-05",
+  "server": {
+    "name": "apumia-notary-mcp",
+    "display_name": "APUMIA Notary & Zero-Float Compliance MCP",
+    "description": "Self-sovereign W3C DataIntegrityProof Ed25519 audit hash registry and zero-float compliance verification server.",
+    "version": "1.0.0",
+    "endpoint": "https://apumia.space/mcp",
+    "homepage": "https://apumiaaifund.github.io/trust/",
+    "documentation": "https://apumia.space/mcp",
+    "transport": "streamable-http",
+    "auth": {
+      "type": "none"
+    }
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "tools": [
     {
-      "id": "fincen-boi-aml",
-      "system": 51,
-      "repo": "https://://github.com/fincen-boi-aml-demo",
-      "demo": "https://apumiaaifund.github.io/fincen-boi-aml-demo/",
-      "license_url": "https://app.lava.top/products/43497c7c-b630-447e-9bb7-3368ba1ccd6a",
-      "price": "$399"
+      "name": "verify_audit_hash",
+      "description": "Verify an existing SHA-256 audit hash against the APUMIA D1 hash-chain ledger and Ed25519 signature.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "hash"
+        ]
+      }
     },
     {
-      "id": "carbon-cbam-ledger",
-      "system": 52,
-      "repo": "https://://github.com/carbon-cbam-ledger-demo",
-      "demo": "https://apumiaaifund.github.io/carbon-cbam-ledger-demo/",
-      "license_url": "https://app.lava.top/products/6e56c5e9-8c33-4750-a699-cc005068d34a",
-      "price": "$499"
+      "name": "seal_audit_hash",
+      "description": "Anchor a new zero-PII SHA-256 audit hash with 16-bit PoW nonce into the W3C Ed25519 DataIntegrityProof ledger.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "nonce": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hash",
+          "nonce"
+        ]
+      }
     },
     {
-      "id": "hipaa-baa-ocr",
-      "system": 53,
-      "repo": "https://://github.com/hipaa-baa-ocr-demo",
-      "demo": "https://apumiaaifund.github.io/hipaa-baa-ocr-demo/",
-      "license_url": "https://app.lava.top/products/79d47619-5296-446e-8faa-db92fa864763",
-      "price": "$449"
+      "name": "calculate_eu_ai_act_exposure",
+      "description": "Compute EU AI Act Reg. 2024/1689 Art. 99 max fine in Zero-Float integer cents & bps.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "global_turnover_cents",
+          "tier"
+        ],
+        "properties": {
+          "global_turnover_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "prohibited_art5",
+              "high_risk_annex3",
+              "misleading_info"
+            ]
+          }
+        }
+      }
     },
     {
-      "id": "merchant-fee-auditor",
-      "system": 54,
-      "repo": "https://://github.com/merchant-fee-auditor-demo",
-      "demo": "https://apumiaaifund.github.io/merchant-fee-auditor-demo/",
-      "license_url": "https://app.lava.top/products/592e0c6e-49b6-4dd9-a119-be60e5c952e1",
-      "price": "$249"
+      "name": "verify_sba_dscr_invariant",
+      "description": "Verify SBA 7(a)/504 DSCR (>= 12500 bps / 1.25x) in exact integer cents.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "ebitda_cents",
+          "annual_debt_service_cents"
+        ],
+        "properties": {
+          "ebitda_cents": {
+            "type": "integer"
+          },
+          "annual_debt_service_cents": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
     },
     {
-      "id": "certified-payroll-guard",
-      "system": 55,
-      "repo": "https://://github.com/certified-payroll-guard-demo",
-      "demo": "https://apumiaaifund.github.io/certified-payroll-guard-demo/",
-      "license_url": "https://app.lava.top/products/69b0e2cf-3d84-47ef-b7f3-027cb252e45d",
-      "price": "$299"
+      "name": "check_agent_spend_cap",
+      "description": "Evaluate AI agent cumulative spend against hard integer-cent circuit breaker (HALT_BREACH).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "cumulative_spend_cents",
+          "hard_cap_cents"
+        ],
+        "properties": {
+          "cumulative_spend_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hard_cap_cents": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
     },
     {
-      "id": "year-end-tax-shield",
-      "system": 56,
-      "repo": "https://github.com",
-      "demo": "https://apumiaaifund.github.io/year-end-tax-shield-demo/",
-      "license_url": "https://app.lava.top/products/7f76c41c-cc31-4130-bb8e-636d47e7749c",
-      "price": "$149"
+      "name": "audit_irc_1031_exchange",
+      "description": "Verify US IRC 1031 like-kind real estate exchange deadlines (45/180 days) and integer-cent taxable boot.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "relinquished_cents",
+          "replacement_cents",
+          "days_elapsed"
+        ],
+        "properties": {
+          "relinquished_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replacement_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "days_elapsed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "allocate_asc606_saas_revenue",
+      "description": "Allocate multi-element B2B SaaS contract revenue (recognized vs deferred) under ASC 606 / IFRS 15 with exact cent conservation.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "contract_cents",
+          "onboarding_ssp_cents",
+          "subscription_ssp_cents",
+          "months_elapsed",
+          "total_months"
+        ],
+        "properties": {
+          "contract_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "onboarding_ssp_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "subscription_ssp_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "months_elapsed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_months": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "audit_healthcare_340b_rebate",
+      "description": "Reconcile US Healthcare 340B ceiling price vs WAC and PBM rebate underpayment in exact integer cents (Zero-PII).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "wac_cents",
+          "ceiling_340b_cents",
+          "units",
+          "paid_rebate_cents"
+        ],
+        "properties": {
+          "wac_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ceiling_340b_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "paid_rebate_cents": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
     }
   ]
 }

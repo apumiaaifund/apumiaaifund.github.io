@@ -30,10 +30,13 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - CPA & Bookkeeper Year-End Audit Desk (1099-NEC, WH-347, SBA DSCR): https://apumiaaifund.github.io/cpa-audit-desk/
 
 ## Latest Release Capabilities (Updated 2026-11-28)
-- **No-Code Offline Desktop Web-App (`app.html`) in All 56 Commercial Systems:** Every licensed module includes a zero-dependency browser desktop app with 1-click CSV & printable bank/underwriter-ready PDF workpaper export and SHA-256 verification seals (zero coding required).
+- **No-Code Offline Desktop Web-App (`app.html`) in All 63 Commercial Systems:** Every licensed module includes a zero-dependency browser desktop app with 1-click CSV & printable bank/underwriter-ready PDF workpaper export and SHA-256 verification seals (zero coding required).
 - **14 Live Interactive Audit & Renewal Calculators with Case Benchmarks:** All public sandboxes (`insure-proof-demo/`, `deal-guard-demo/`, `compliance-os-demo/`, `1099-misclassification-calculator/`, `cpa-audit-desk/`, `sba-dscr-calculator/`, `wh347-overtime-calculator/`, etc.) support instant CSV/PDF workpaper export and verified outcome tracking.
 
 ## Institutional Enterprise Flagship
 - Institutional Flagship ($4,900 — Air-Gapped Rust 2021 i128 Treasury & Clearing Suite, #![forbid(unsafe_code)]): https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455
 - EU Legal & Compliance Engine ($399 — EU AI Act Art. 9-15 Conformity Assessment & Technical Dossier Generator): https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e
 - Enterprise Trust & Security Center (Zero-PII, i128 Math, Procurement Memos): https://github.io- EU AI Act Annex IV & Art. 9-15 Legal Dossier Builder (Interactive Zero-PII Sandbox): https://github.io- Enterprise Platform Layer ($4,900+ — APUMIA Deterministic Microkernel & Multi-Cartridge Suite: Rust i128 Core + EU AI Act/CBAM/SEC/SBA/HIPAA/FinCEN Cartridges + W3C Ed25519): https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455 | Architecture: https://apumiaaifund.github.io/trust/
+
+## Live Streamable HTTP MCP Tools (8 Zero-Float Endpoints at https://apumia.space/mcp)
+- verify_audit_hash, seal_audit_hash, calculate_eu_ai_act_exposure, verify_sba_dscr_invariant, check_agent_spend_cap, audit_irc_1031_exchange, allocate_asc606_saas_revenue, audit_healthcare_340b_rebate
