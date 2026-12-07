@@ -4,6 +4,18 @@
 <h1>APUMIA Enterprise Trust &amp; Security Center</h1>
 <p>Architectural, cryptographic, and procurement documentation for CISO, Legal, Risk, and Treasury teams evaluating APUMIA deterministic compliance and clearing engines.</p>
 
+<h2>0. Deterministic Microkernel Topology (Live Edge Telemetry)</h2>
+<pre id="kernelTree" style="background:#0f172a;color:#38bdf8;padding:16px;border-radius:8px;font-size:12px;overflow-x:auto;line-height:1.5;">APUMIA DETERMINISTIC MICROKERNEL ARCHITECTURE (v2026)
+├── 0. IMMUTABLE CRYPTOGRAPHIC &amp; INVARIANT KERNEL (apumia.space | W3C Ed25519 + i128 Zero-Float)
+├── 1. STATUTORY RULE CARTRIDGES (EU AI Act Annex IV, CBAM, SEC/SBA, FinCEN BOI, HIPAA, IRS)
+├── 2. ISOLATED ZERO-PII EDGE NODES (78 Browser/Wasm Sandboxes + MCP Gateways)
+└── 3. REAL-TIME REGULATORY TELEMETRY (@LRadar_AI_bot + D1 Hash-Chain Ledger)
+
+[Loading live kernel pulse from apumia.space/api/kernel/status...]</pre>
+<script>fetch("https://apumia.space").then(r=>r.json()).then(d=>{document.getElementById("kernelTree").textContent+="
+
+LIVE KERNEL PULSE: proofs="+d.kernel.verified_proofs+" | edge_signals="+d.kernel.edge_telemetry_signals+" | cartridges="+d.cartridges.length+" | sandboxes="+d.edge_nodes.browser_wasm_sandboxes;}).catch(()=>{});</script>
+
 <h2>1. Five Pillars of Institutional Assurance</h2>
 <div class="grid">
   <div class="card"><h3>1. Strict Zero-PII &amp; Air-Gapped Execution</h3><p>All calculations execute locally inside the client browser or air-gapped server environment. Raw financial, payroll, or legal payloads are never transmitted to APUMIA servers.</p></div>
