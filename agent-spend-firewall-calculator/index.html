@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Spend &amp; Runaway API Liability Calculator (Zero-PII) — APUMIA</title>
+<meta name="description" content="Air-gapped Zero-Float integer-cent calculator for autonomous AI agent loop runaway spend, token burn caps, and deterministic circuit-breaker thresholds.">
+<link rel="canonical" href="https://apumiaaifund.github.io/agent-spend-firewall-calculator/">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:36px auto;padding:0 18px;color:#0f172a;line-height:1.6;background:#fff}
+.nav{font-size:14px;margin-bottom:18px}.nav a{color:#1d4ed8;text-decoration:none;margin-right:14px}
+.badge{display:inline-block;background:#eff6ff;color:#1e40af;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700}
+.card{border:1px solid #cbd5e1;border-radius:10px;padding:20px;margin:18px 0;background:#f8fafc}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #94a3b8;border-radius:6px;font-size:15px}
+button{margin-top:16px;background:#0f172a;color:#fff;border:0;padding:11px 18px;border-radius:6px;font-weight:600;cursor:pointer;font-size:15px}
+.res{margin-top:18px;padding:16px;background:#fff;border-left:4px solid #1d4ed8;border-radius:6px;display:none}
+.cta{max-width:760px;margin:26px auto;padding:18px 22px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="nav"><a href="https://apumiaaifund.github.io/">&larr; APUMIA Audit Hub</a><a href="https://apumiaaifund.github.io/trust/">Enterprise Trust Center</a></div>
+<span class="badge">ZERO-PII • INTEGER-CENT (ZERO-FLOAT) • DETERMINISTIC CIRCUIT BREAKER</span>
+<h1>AI Agent Spend &amp; Runaway API Liability Calculator</h1>
+<p>Model autonomous multi-agent retry loops, hourly token burn ceilings, and worst-case runaway API exposure using exact integer-cent arithmetic locally in your browser.</p>
+
+<div class="card">
+  <label for="agents">Concurrent Autonomous Agent Workers</label>
+  <input id="agents" type="number" min="1" max="10000" value="12">
+  <label for="rpm">Tool/LLM Calls per Minute per Agent (During Retry Loop)</label>
+  <input id="rpm" type="number" min="1" max="600" value="20">
+  <label for="costCents">Average Cost per Call (in Cents, e.g. 4 = $0.04)</label>
+  <input id="costCents" type="number" min="1" max="10000" value="5">
+  <label for="hours">Unmonitored Runaway Window (Hours)</label>
+  <input id="hours" type="number" min="1" max="168" value="8">
+  <button onclick="calcBurn()">Compute Runaway Liability &amp; SHA-256 Policy Seal</button>
+  <div id="out" class="res"></div>
+</div>
+
+<div class="cta">
+  <div style="font-weight:700;font-size:16px;color:#0f172a;margin-bottom:6px">Deploy Deterministic AgentSpend Firewall ($299)</div>
+  <div style="font-size:14px;color:#334155;margin-bottom:12px">Enforce hard integer-cent HALT_BREACH circuit breakers, per-session spend caps, and W3C Ed25519 audit logs across MCP &amp; LLM agents.</div>
+  <a href="https://app.lava.top/products/26129651-3b9f-4c0b-aae3-5a8f558e6f9e" target="_blank" rel="noopener" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;margin-right:10px">Unlock AgentSpend Firewall ($299) &rarr;</a>
+  <a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:#0f172a;border:1px solid #94a3b8;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px">Starter Audit Pack ($29)</a>
+</div>
+
+<p style="font-size:12px;color:#64748b">Deterministic integer-cent financial modeling tool; executes 100% locally with Zero-PII transmission.</p>
+
+<script>
+async function calcBurn() {
+  const agents = BigInt(Math.max(1, parseInt(document.getElementById('agents').value || '1', 10)));
+  const rpm = BigInt(Math.max(1, parseInt(document.getElementById('rpm').value || '1', 10)));
+  const costCents = BigInt(Math.max(1, parseInt(document.getElementById('costCents').value || '1', 10)));
+  const hours = BigInt(Math.max(1, parseInt(document.getElementById('hours').value || '1', 10)));
+  const totalCalls = agents * rpm * 60n * hours;
+  const totalCents = totalCalls * costCents;
+  const recommendedCapCents = (agents * rpm * costCents * 15n);
+  const fmt = (c) => '$' + (c / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + (c % 100n).toString().padStart(2, '0');
+  const payload = `APUMIA-AGENTSPEND-A${agents}-RPM${rpm}-C${costCents}-H${hours}-BURN${totalCents}`;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  const el = document.getElementById('out');
+  el.style.display = 'block';
+  el.innerHTML = `<strong>Unbounded Runaway Exposure:</strong> ${fmt(totalCents)} (${totalCalls.toString()} API calls)<br>` +
+    `<strong>Recommended 15-Min Circuit-Breaker Cap:</strong> ${fmt(recommendedCapCents)}<br>` +
+    `<strong>Zero-PII SHA-256 Policy Digest:</strong> <code style="font-size:12px;word-break:break-all">${hex}</code>`;
+}
+</script>
+</body>
+</html>
