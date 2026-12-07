@@ -27,6 +27,39 @@ LIVE KERNEL PULSE: proofs="+d.kernel.verified_proofs+" | edge_signals="+d.kernel
   </div>
 </div>
 
+<h2>1A. Self-Service Enterprise Microkernel Configurator (Autonomous Checkout)</h2>
+<div class="card" style="border-color:#2563eb;">
+  <p style="margin-top:0;font-size:14px;">Select your required compliance perimeter below. The configurator calculates your deterministic Bill of Materials (BOM) and generates direct instant-checkout links — zero sales calls required:</p>
+  <label style="display:block;margin:8px 0;font-weight:600;"><input type="checkbox" checked disabled> [REQUIRED] Immutable Rust <code>i128</code> Core + W3C Ed25519 Notary Kernel ($4,900)</label>
+  <label style="display:block;margin:8px 0;"><input type="checkbox" id="c_mcp" checked onchange="calcCfg()"> Streamable HTTP MCP &amp; Automated DocGen Gateway ($149)</label>
+  <label style="display:block;margin:8px 0;"><input type="checkbox" id="c_eu" onchange="calcCfg()"> EU Legal Cartridge: EU AI Act Annex IV &amp; Art. 9–15 Dossier ($399)</label>
+  <label style="display:block;margin:8px 0;"><input type="checkbox" id="c_cbam" onchange="calcCfg()"> EU Border Carbon Cartridge: CBAM Reg. 2023/956 Ledger ($499)</label>
+  <label style="display:block;margin:8px 0;"><input type="checkbox" id="c_fin" onchange="calcCfg()"> US Federal Financial Cartridge: FinCEN BOI &amp; AML Guard ($399)</label>
+  <label style="display:block;margin:8px 0;"><input type="checkbox" id="c_hipaa" onchange="calcCfg()"> US Healthcare Cartridge: HIPAA-BAA &amp; HHS OCR Verifier ($449)</label>
+  <div id="cfgOut" style="margin-top:14px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;"></div>
+  <div style="margin-top:12px;padding:10px 12px;background:#eff6ff;border-left:4px solid #2563eb;border-radius:4px;font-size:12px;color:#1e3a8a;">
+    <b>Zero-Touch Post-Checkout GitHub &amp; Archive Delivery Protocol:</b><br>
+    1. Complete instant checkout via Lava.top (Stripe / Apple Pay / Cards) for each selected module.<br>
+    2. Receive instant read-only GitHub private repository provisioning &amp; signed release bundle instructions immediately after checkout.<br>
+    3. Clone into your air-gapped perimeter and verify release SHA-256 integrity via <code>apumia.space</code>.
+  </div>
+</div>
+<script>
+function calcCfg(){
+  const items=[{name:"Institutional Rust i128 & Ed25519 Kernel",price:4900,url:"https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455"}];
+  let code=["core"];
+  if(document.getElementById("c_mcp").checked){items.push({name:"MCP & DocGen Suite",price:149,url:"https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989"});code.push("mcp");}
+  if(document.getElementById("c_eu").checked){items.push({name:"EU AI Act Annex IV Dossier Engine",price:399,url:"https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e"});code.push("eu");}
+  if(document.getElementById("c_cbam").checked){items.push({name:"Carbon-CBAM Border Ledger",price:499,url:"https://app.lava.top/products/6e56c5e9-8c33-4750-a699-cc005068d34a"});code.push("cbam");}
+  if(document.getElementById("c_fin").checked){items.push({name:"FinCEN BOI & AML Guard",price:399,url:"https://app.lava.top/products/43497c7c-b630-447e-9bb7-3368ba1ccd6a"});code.push("fin");}
+  if(document.getElementById("c_hipaa").checked){items.push({name:"HIPAA-BAA & HHS OCR Verifier",price:449,url:"https://app.lava.top/products/79d47619-5296-446e-8faa-db92fa864763"});code.push("hipaa");}
+  const total=items.reduce((s,x)=>s+x.price,0);
+  const links=items.map(x=>"<div style="margin:6px 0;">&bull; <b>"+x.name+" ($"+x.price.toLocaleString()+")</b> &mdash; <a href=""+x.url+"" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700;">Instant Checkout &amp; GitHub Access &nearr;</a></div>").join("");
+  const botHref="https://t.me/LRadar_AI_bot?start=cfg_"+code.join("_");
+  document.getElementById("cfgOut").innerHTML="<div style="font-size:15px;font-weight:700;margin-bottom:8px;">Total Self-Service Package: $"+total.toLocaleString()+" (One-Time Perpetual License)</div>"+links+"<div style="margin-top:12px;"><a href=""+botHref+"" target="_blank" rel="noopener" class="btn btn-dark">Validate BOM with Autonomous AI Architect (@LRadar_AI_bot) &nearr;</a></div>";
+}
+calcCfg();
+</script>
 <h2>1. Five Pillars of Institutional Assurance</h2>
 <div class="grid">
   <div class="card"><h3>1. Strict Zero-PII &amp; Air-Gapped Execution</h3><p>All calculations execute locally inside the client browser or air-gapped server environment. Raw financial, payroll, or legal payloads are never transmitted to APUMIA servers.</p></div>
