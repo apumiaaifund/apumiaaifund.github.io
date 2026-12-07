@@ -422,6 +422,22 @@
       "title": "APUMIA Zero-Float MCP & DocGen Suite",
       "url": "https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989",
       "context": "Automated batch JSON-to-PDF/XLSX generation, Streamable HTTP MCP gateway, and W3C Ed25519 DataIntegrityProof audit sealing."
+    },
+    "dora-nis2-ict-ledger": {
+      "uuid": "7f76c41c-cc31-4130-bb8e-636d47e7749c",
+      "price_usd": 499,
+      "source": [
+        "index.html"
+      ],
+      "context": "pliance OS + DealGuard + InsureProof, $1,297 value) — Offline Desktop Web-App + PDF/CSV Audit Exporter (No coding required) &rarr; Unlock Fu"
+    },
+    "cmmc-nist-800-171-sprs": {
+      "uuid": "7f76c41c-cc31-4130-bb8e-636d47e7749c",
+      "price_usd": 399,
+      "source": [
+        "index.html"
+      ],
+      "context": "pliance OS + DealGuard + InsureProof, $1,297 value) — Offline Desktop Web-App + PDF/CSV Audit Exporter (No coding required) &rarr; Unlock Fu"
     }
   }
 }
