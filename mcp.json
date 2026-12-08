@@ -247,6 +247,108 @@
           }
         }
       }
+    },
+    {
+      "name": "preflight_action_gate",
+      "description": "Deterministic Pre-Flight Agent Firewall (EU AI Act Art. 14 / HIPAA / FinCEN BSA) issuing a signed Ed25519 Clearance Token in Zero-Float integer cents.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "action_type",
+          "amount_cents",
+          "budget_cap_cents"
+        ],
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "payment",
+              "data_export",
+              "contract_sign",
+              "api_purchase"
+            ]
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "budget_cap_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_single_tx_bps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 10000
+          },
+          "jurisdiction": {
+            "type": "string",
+            "enum": [
+              "US",
+              "EU",
+              "GLOBAL"
+            ],
+            "default": "US"
+          },
+          "contains_pii_phi": {
+            "type": "boolean",
+            "default": false
+          },
+          "has_baa_dpa": {
+            "type": "boolean",
+            "default": false
+          },
+          "aml_cleared": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "settle_m2m_clearing_split",
+      "description": "Deterministic M2M Agentic Commerce split-clearing & cent-conservation engine (i128/bps) issuing an Ed25519 Clearing Receipt.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "gross_cents",
+          "platform_fee_bps",
+          "reserve_bps"
+        ],
+        "properties": {
+          "gross_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "platform_fee_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "reserve_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "counterparty_id": {
+            "type": "string",
+            "default": "agent_peer"
+          }
+        }
+      }
     }
   ]
 }
