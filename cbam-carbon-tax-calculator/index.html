@@ -63,19 +63,40 @@
     </div>
   </div>
 <script>
-const fmtEur = (c) => "€" + (Number(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const parseScaled = (raw, decimals) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const parts = s.split(".");
+  const whole = BigInt(parts[0] || "0");
+  const scale = 10n ** BigInt(decimals);
+  const frac = ((parts[1] || "") + "0".repeat(decimals)).slice(0, decimals);
+  return whole * scale + BigInt(frac || "0");
+};
+const fmtEur = (c) => {
+  const neg = c < 0n;
+  const abs = neg ? -c : c;
+  const whole = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const cents = (abs % 100n).toString().padStart(2, "0");
+  return (neg ? "-€" : "€") + whole + "." + cents;
+};
+const fmtTons = (g) => {
+  const mg = g / 1000n;
+  const whole = (mg / 1000n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const frac = (mg % 1000n).toString().padStart(3, "0");
+  return whole + "." + frac + " tCO2e";
+};
 let lastRow = {};
 function calc() {
-  const grams = BigInt(Math.round((parseFloat(document.getElementById("tons").value) || 0) * 1000000));
-  const seeGrams = BigInt(Math.round((parseFloat(document.getElementById("see").value) || 0) * 1000000));
-  const etsCents = BigInt(Math.round((parseFloat(document.getElementById("ets").value) || 0) * 100));
-  const origCents = BigInt(Math.round((parseFloat(document.getElementById("orig").value) || 0) * 100));
+  const grams = parseScaled(document.getElementById("tons").value, 6);
+  const seeGrams = parseScaled(document.getElementById("see").value, 6);
+  const etsCents = parseScaled(document.getElementById("ets").value, 2);
+  const origCents = parseScaled(document.getElementById("orig").value, 2);
   const totalCo2Grams = (grams * seeGrams) / 1000000n;
   const effOrigCents = etsCents > origCents ? origCents : etsCents;
   const netRateCents = etsCents - effOrigCents;
   const dedCents = (totalCo2Grams * effOrigCents) / 1000000n;
   const payCents = (totalCo2Grams * netRateCents) / 1000000n;
-  const co2Str = (Number(totalCo2Grams) / 1000000).toFixed(3) + " tCO2e";
+  const co2Str = fmtTons(totalCo2Grams);
   document.getElementById("outCo2").textContent = co2Str;
   document.getElementById("outDed").textContent = fmtEur(dedCents);
   document.getElementById("outRate").textContent = fmtEur(netRateCents);
