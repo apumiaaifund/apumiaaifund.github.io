@@ -55,12 +55,22 @@
     </div>
   </div>
 <script>
+const _parseScaled2 = (raw) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const p = s.split(".");
+  return BigInt(p[0] || "0") * 100n + BigInt(((p[1] || "") + "00").slice(0, 2));
+};
+const _parseIntBig = (raw) => {
+  const d = String(raw || "").trim().replace(/[^0-9]/g, "");
+  return d ? BigInt(d) : 0n;
+};
 const fmt = (c) => "$" + (Number(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let lastRow = {};
 function calc() {
-  const days = BigInt(Math.max(0, Math.round(parseFloat(document.getElementById("days").value) || 0)));
-  const rateCents = BigInt(Math.round((parseFloat(document.getElementById("rate").value) || 0) * 100));
-  const toBps = (id) => BigInt(Math.round((parseFloat(document.getElementById(id).value) || 0) * 100));
+  const days = _parseIntBig(document.getElementById("days").value);
+  const rateCents = _parseScaled2(document.getElementById("rate").value);
+  const toBps = (id) => _parseScaled2(document.getElementById(id).value);
   const dirBps = toBps("dirPct"), holdBps = toBps("holdPct"), entBps = toBps("entPct");
   const indBps = (holdBps * entBps) / 10000n;
   const totBps = dirBps + indBps;

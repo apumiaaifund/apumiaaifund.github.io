@@ -64,6 +64,16 @@
     </div>
   </div>
 <script>
+const _parseScaled2 = (raw) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const p = s.split(".");
+  return BigInt(p[0] || "0") * 100n + BigInt(((p[1] || "") + "00").slice(0, 2));
+};
+const _parseIntBig = (raw) => {
+  const d = String(raw || "").trim().replace(/[^0-9]/g, "");
+  return d ? BigInt(d) : 0n;
+};
 let lastRow = {};
 function addUtcDays(iso, days) {
   if (!iso || days <= 0) return "Not Required";
@@ -76,7 +86,7 @@ function calc() {
   const [pDays, lDays, eDays] = document.getElementById("st").value.split(",").map(Number);
   const fDt = document.getElementById("firstDt").value;
   const lDt = document.getElementById("lastDt").value;
-  const cents = BigInt(Math.round((parseFloat(document.getElementById("amt").value) || 0) * 100));
+  const cents = _parseScaled2(document.getElementById("amt").value);
   const amtStr = "$" + (Number(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const prelim = addUtcDays(fDt, pDays);
   const lien = addUtcDays(lDt, lDays);
