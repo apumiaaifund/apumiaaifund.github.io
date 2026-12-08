@@ -52,3 +52,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - Recoupable Minimum Guarantee & Store Royalty Ledger (Zero-Float): https://github.iomg-royalty-recoupment-calculator/
 - EU Methane Reg. 2024/1787 & EPA Subpart W Intensity Ledger: https://github.iomethane-intensity-ldar-calculator/
 - Maritime Laytime, Demurrage & Despatch Statement Calculator: https://github.iomaritime-laytime-demurrage-calculator/
+- Defense & Sovereign Offset Multiplier & Guarantee Prover: https://github.iodefense-offset-obligation-calculator/
+- Oil, Gas & Lithium JOA Unitization Redetermination Prover: https://github.iojoa-unitization-redetermination-calculator/
+- Reinsurance Sliding-Scale Commission & Loss-Corridor Prover: https://github.ioreinsurance-sliding-commission-calculator/
+- M&A Net Working Capital Peg, Earn-Out & Escrow True-Up Prover: https://github.ioma-working-capital-peg-calculator/
