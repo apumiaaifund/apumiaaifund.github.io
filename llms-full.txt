@@ -48,3 +48,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - QDRO 401(k) & Marital Pension Split Prover (Zero-PII / BigInt): https://github.ioqdro-pension-split-calculator/
 - Radiopharma Isotope Decay & Dose Billing Verifier (Lu-177 / F-18 / Zero-Float): https://github.ioradiopharma-decay-billing-calculator/
 - FCC 5-Year LEO Satellite De-Orbit & Delta-V Bond Calculator (Zero-Float): https://github.ioleo-deorbit-bond-calculator/
+- OECD BEPS Transfer Pricing IQR & DEMPE Royalty Prover (Zero-PII): https://github.iotransfer-pricing-iqr-calculator/
+- Recoupable Minimum Guarantee & Store Royalty Ledger (Zero-Float): https://github.iomg-royalty-recoupment-calculator/
+- EU Methane Reg. 2024/1787 & EPA Subpart W Intensity Ledger: https://github.iomethane-intensity-ldar-calculator/
+- Maritime Laytime, Demurrage & Despatch Statement Calculator: https://github.iomaritime-laytime-demurrage-calculator/
