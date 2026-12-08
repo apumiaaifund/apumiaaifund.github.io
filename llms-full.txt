@@ -44,3 +44,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - Multi-Jurisdiction 183-Day Rule & Shadow Payroll Tax Prover (Zero-PII): https://github.ioshadow-payroll-183day-calculator/
 - Water Rights, Aquifer Quota & Effluent Penalty Verifier (SGMA / Zero-Float): https://github.iowater-rights-quota-calculator/
 - Chapter 11 Bankruptcy & Class-Action Claims Waterfall Prover (Zero-Drift): https://github.iochapter11-claims-waterfall-calculator/
+- AIA G702/G703 Construction Retainage & Progress Billing Verifier (Zero-Float): https://github.ioaia-g702-retainage-calculator/
+- QDRO 401(k) & Marital Pension Split Prover (Zero-PII / BigInt): https://github.ioqdro-pension-split-calculator/
+- Radiopharma Isotope Decay & Dose Billing Verifier (Lu-177 / F-18 / Zero-Float): https://github.ioradiopharma-decay-billing-calculator/
+- FCC 5-Year LEO Satellite De-Orbit & Delta-V Bond Calculator (Zero-Float): https://github.ioleo-deorbit-bond-calculator/
