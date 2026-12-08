@@ -40,3 +40,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 
 ## Live Streamable HTTP MCP Tools (8 Zero-Float Endpoints at https://apumia.space/mcp)
 - verify_audit_hash, seal_audit_hash, calculate_eu_ai_act_exposure, verify_sba_dscr_invariant, check_agent_spend_cap, audit_irc_1031_exchange, allocate_asc606_saas_revenue, audit_healthcare_340b_rebate
+- Asset Retirement Obligation (ARO) & Decommissioning Ledger (ASC 410-20 / IAS 37): https://github.ioaro-decommissioning-calculator/
+- Multi-Jurisdiction 183-Day Rule & Shadow Payroll Tax Prover (Zero-PII): https://github.ioshadow-payroll-183day-calculator/
+- Water Rights, Aquifer Quota & Effluent Penalty Verifier (SGMA / Zero-Float): https://github.iowater-rights-quota-calculator/
+- Chapter 11 Bankruptcy & Class-Action Claims Waterfall Prover (Zero-Drift): https://github.iochapter11-claims-waterfall-calculator/
