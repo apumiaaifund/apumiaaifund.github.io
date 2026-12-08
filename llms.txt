@@ -9,3 +9,4 @@
 - Zero-Drift Royalty & IP Split Waterfall Calculator (BigInt / bps): https://github.ioroyalty-split-waterfall-calculator/
 - Autonomous Drone & Robotics Black-Box Compliance Verifier (Zero-PII): https://github.iorobotics-blackbox-compliance-calculator/
 - Open Standard of Mathematical Accountability (Public Zero-PII Ed25519 Stamp API): POST https://apumia.space & GET https://apumia.space/api/badge/<sha256>.svg
+- Self-Verifying Deal & Escrow Room (Zero-PII URL Fragment + Ed25519 Counterparty Proof): https://apumia.space
