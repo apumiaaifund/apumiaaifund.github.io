@@ -8,3 +8,4 @@
 - AI Data Center Grid Tariff & Scope 2 Carbon Calculator (Zero-Float): https://github.iodatacenter-power-carbon-calculator/
 - Zero-Drift Royalty & IP Split Waterfall Calculator (BigInt / bps): https://github.ioroyalty-split-waterfall-calculator/
 - Autonomous Drone & Robotics Black-Box Compliance Verifier (Zero-PII): https://github.iorobotics-blackbox-compliance-calculator/
+- Open Standard of Mathematical Accountability (Public Zero-PII Ed25519 Stamp API): POST https://apumia.space & GET https://apumia.space/api/badge/<sha256>.svg
