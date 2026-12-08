@@ -60,3 +60,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - Aircraft Lease Maintenance Reserve & Redelivery Prover: https://github.ioaircraft-maintenance-reserve-calculator/
 - Corporate VPPA Strike-vs-Spot Settlement Ledger (CfD): https://github.iocorporate-vppa-settlement-calculator/
 - Film, Gaming & R&D Tax Credit Qualifying Spend Verifier: https://github.ioproduction-rd-tax-credit-calculator/
+- LNG & Commodity Take-or-Pay Make-Up & S-Curve Price Ledger: https://github.iocommodity-take-or-pay-calculator/
+- BESS Battery SOH Degradation & Availability LD Prover: https://github.iobess-degradation-ld-calculator/
+- Telecom Wholesale Roaming IOT Tiered True-Up & SDR Ledger: https://github.iotelecom-roaming-iot-calculator/
+- IRC §664 Charitable Remainder Trust (CRUT) & UPMIFA Prover: https://github.iocrt-charitable-trust-calculator/
