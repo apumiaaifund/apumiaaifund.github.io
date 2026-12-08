@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IRS Section 179 &amp; Bonus Depreciation Calculator (Zero-Float) — APUMIA</title>
+  <meta name="description" content="Deterministic integer-cent IRS Section 179 equipment deduction, phase-out threshold, bonus depreciation, and cash tax shield calculator. 100% browser-local." />
+  <link rel="canonical" href="https://github.io" />
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#e2e8f0;margin:0;padding:32px 16px}
+    .wrap{max-width:820px;margin:auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:28px}
+    h1{margin:0 0 6px;font-size:24px;color:#fff}
+    .sub{color:#94a3b8;font-size:14px;margin:0 0 22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+    label{display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600}
+    input{width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;padding:11px 12px;border-radius:8px;font-family:monospace;font-size:14px}
+    .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px}
+    .card .k{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px}
+    .card .v{font-size:20px;font-weight:800;font-family:monospace;color:#10b981}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{padding:11px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;border:0}
+    .btn-primary{background:#10b981;color:#042f1e}
+    .btn-sec{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+    .rules{background:#0f172a;border-left:3px solid #38bdf8;padding:12px 14px;border-radius:6px;font-size:12px;color:#cbd5e1;margin-bottom:18px}
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>IRS Section 179 &amp; Bonus Depreciation Calculator</h1>
+    <p class="sub">Zero-Float integer-cent (<code>BigInt</code>) equipment write-off, phase-out cap, and cash tax shield verifier. Air-gapped browser execution.</p>
+    <div class="rules">
+      <strong>3 Rules of Execution:</strong> (1) Enter placed-in-service equipment cost in USD; (2) Adjust total annual asset additions and combined marginal tax rate; (3) Export deterministic CSV/PDF workpaper with SHA-256 integrity seal.
+    </div>
+    <div class="grid">
+      <div><label>Qualifying Equipment Cost ($ USD)</label><input id="cost" type="number" step="0.01" value="185000" oninput="calc()" /></div>
+      <div><label>Total Annual Equipment Additions ($ USD)</label><input id="totalAdd" type="number" step="0.01" value="185000" oninput="calc()" /></div>
+      <div><label>Section 179 Statutory Limit ($ USD)</label><input id="cap" type="number" step="0.01" value="2560000" oninput="calc()" /></div>
+      <div><label>Phase-Out Threshold ($ USD)</label><input id="phase" type="number" step="0.01" value="4090000" oninput="calc()" /></div>
+      <div><label>Bonus Depreciation Rate (%)</label><input id="bonus" type="number" step="0.01" value="40" oninput="calc()" /></div>
+      <div><label>Combined Marginal Tax Rate (%)</label><input id="tax" type="number" step="0.01" value="28" oninput="calc()" /></div>
+    </div>
+    <div class="kpi">
+      <div class="card"><div class="k">Section 179 Deduction</div><div class="v" id="out179">$0.00</div></div>
+      <div class="card"><div class="k">Bonus Depreciation</div><div class="v" id="outBonus">$0.00</div></div>
+      <div class="card"><div class="k">Total Year-1 Write-Off</div><div class="v" id="outTotal">$0.00</div></div>
+      <div class="card"><div class="k">Cash Tax Shield Savings</div><div class="v" id="outSave">$0.00</div></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://lava.top" target="_blank" rel="noopener">Unlock Year-End Tax Shield Core ($249) &nearr;</a>
+      <button class="btn btn-sec" onclick="dlCsv()">Download CSV Workpaper</button>
+      <button class="btn btn-sec" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn btn-sec" href="../">All 56 Audit Modules</a>
+    </div>
+  </div>
+<div style="max-width:760px;margin:20px auto;padding:20px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a">IRS Form 1099-NEC &amp; 24% Backup Withholding Verifier (Zero-Float)</h2>
+  <p style="margin:0 0 14px;font-size:13px;color:#475569">Verify IRC §6041A contractor reporting threshold ($600 / $2,000 OBBBA) and IRC §3406 24% backup withholding exposure.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">
+    <label style="font-size:12px;font-weight:600;color:#334155">Annual Contractor Payments ($ USD)<input id="necPaid" type="text" value="4850.00" oninput="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"></label>
+    <label style="font-size:12px;font-weight:600;color:#334155">Statutory Threshold ($ USD)<input id="necThresh" type="text" value="600.00" oninput="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"></label>
+    <label style="font-size:12px;font-weight:600;color:#334155">Verified W-9 / TIN on File?<select id="necTin" onchange="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"><option value="yes">Yes — Valid W-9 TIN</option><option value="no">No — Missing / Invalid TIN (24%)</option></select></label>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="padding:12px;background:#f1f5f9;border-radius:8px"><div style="font-size:11px;color:#475569">1099-NEC Filing Status</div><div id="outNecReq" style="font-size:15px;font-weight:700;color:#0f172a;margin-top:4px">1099-NEC REQUIRED (Jan 31)</div></div>
+    <div style="padding:12px;background:#f1f5f9;border-radius:8px"><div style="font-size:11px;color:#475569">IRC §3406 Backup Withholding (2400 bps)</div><div id="outNecWh" style="font-size:15px;font-weight:700;color:#1d4ed8;margin-top:4px">$0.00</div></div>
+  </div>
+</div>
+<script>
+const parseScaledInt = (raw) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const parts = s.split(".");
+  const whole = BigInt(parts[0] || "0");
+  const frac = ((parts[1] || "") + "00").slice(0, 2);
+  return whole * 100n + BigInt(frac);
+};
+const fmt = (c) => {
+  const neg = c < 0n;
+  const abs = neg ? -c : c;
+  const whole = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const cents = (abs % 100n).toString().padStart(2, "0");
+  return (neg ? "-$" : "$") + whole + "." + cents;
+};
+let lastRow = {};
+function calc() {
+  const cost = parseScaledInt(document.getElementById("cost").value);
+  const totalAdd = parseScaledInt(document.getElementById("totalAdd").value);
+  const cap = parseScaledInt(document.getElementById("cap").value);
+  const phase = parseScaledInt(document.getElementById("phase").value);
+  const bonusBps = parseScaledInt(document.getElementById("bonus").value);
+  const taxBps = parseScaledInt(document.getElementById("tax").value);
+  const reduction = totalAdd > phase ? totalAdd - phase : 0n;
+  const effCap = cap > reduction ? cap - reduction : 0n;
+  const d179 = cost < effCap ? cost : effCap;
+  const rem = cost - d179;
+  const dBonus = (rem * bonusBps) / 10000n;
+  const dTotal = d179 + dBonus;
+  const savings = (dTotal * taxBps) / 10000n;
+  document.getElementById("out179").textContent = fmt(d179);
+  document.getElementById("outBonus").textContent = fmt(dBonus);
+  document.getElementById("outTotal").textContent = fmt(dTotal);
+  document.getElementById("outSave").textContent = fmt(savings);
+  lastRow = { cost: fmt(cost), d179: fmt(d179), dBonus: fmt(dBonus), dTotal: fmt(dTotal), savings: fmt(savings) };
+  calc1099();
+}
+function calc1099() {
+  const paid = parseScaledInt(document.getElementById("necPaid").value);
+  const thresh = parseScaledInt(document.getElementById("necThresh").value);
+  const tinValid = document.getElementById("necTin").value === "yes";
+  const req = paid >= thresh;
+  const withhold = (!tinValid && req) ? (paid * 2400n) / 10000n : 0n;
+  document.getElementById("outNecReq").textContent = req ? "1099-NEC REQUIRED (Jan 31)" : "EXEMPT (Below Threshold)";
+  document.getElementById("outNecWh").textContent = fmt(withhold);
+}
+function dlCsv() {
+  const csv = "Standard,Equipment_Cost,Sec179_Deduction,Bonus_Depreciation,Total_WriteOff,Cash_Tax_Savings,Nec1099_Status,Backup_Withholding\n" +
+    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${lastRow.cost}","${lastRow.d179}","${lastRow.dBonus}","${lastRow.dTotal}","${lastRow.savings}","${document.getElementById("outNecReq").textContent}","${document.getElementById("outNecWh").textContent}"\n`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "APUMIA-YearEnd-Tax-Shield-179-1099NEC.csv";
+  a.click();
+}
+</script>
+<script>calc();</script>
+<script src="../apumia-demo-seal.js"></script>
+<div style="max-width:760px;margin:24px auto;padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px"><a href="https://app.lava.top/products/e72dd355-94b0-4f12-913f-f624a401971e" target="_blank" style="background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px">Unlock Section 179 Shield ($249) &rarr;</a><a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" style="background:#fff;color:#0f172a;border:1px solid #94a3b8;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600">Starter Pack ($29)</a></div>
+</body>
+</html>

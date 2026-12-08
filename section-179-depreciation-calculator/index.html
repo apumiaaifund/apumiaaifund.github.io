@@ -55,14 +55,43 @@
       <a class="btn btn-sec" href="../">All 56 Audit Modules</a>
     </div>
   </div>
+<div style="max-width:760px;margin:20px auto;padding:20px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a">IRS Form 1099-NEC &amp; 24% Backup Withholding Verifier (Zero-Float)</h2>
+  <p style="margin:0 0 14px;font-size:13px;color:#475569">Verify IRC §6041A contractor reporting threshold ($600 / $2,000 OBBBA) and IRC §3406 24% backup withholding exposure.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">
+    <label style="font-size:12px;font-weight:600;color:#334155">Annual Contractor Payments ($ USD)<input id="necPaid" type="text" value="4850.00" oninput="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"></label>
+    <label style="font-size:12px;font-weight:600;color:#334155">Statutory Threshold ($ USD)<input id="necThresh" type="text" value="600.00" oninput="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"></label>
+    <label style="font-size:12px;font-weight:600;color:#334155">Verified W-9 / TIN on File?<select id="necTin" onchange="calc1099()" style="width:100%;margin-top:4px;padding:8px;border:1px solid #94a3b8;border-radius:6px"><option value="yes">Yes — Valid W-9 TIN</option><option value="no">No — Missing / Invalid TIN (24%)</option></select></label>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="padding:12px;background:#f1f5f9;border-radius:8px"><div style="font-size:11px;color:#475569">1099-NEC Filing Status</div><div id="outNecReq" style="font-size:15px;font-weight:700;color:#0f172a;margin-top:4px">1099-NEC REQUIRED (Jan 31)</div></div>
+    <div style="padding:12px;background:#f1f5f9;border-radius:8px"><div style="font-size:11px;color:#475569">IRC §3406 Backup Withholding (2400 bps)</div><div id="outNecWh" style="font-size:15px;font-weight:700;color:#1d4ed8;margin-top:4px">$0.00</div></div>
+  </div>
+</div>
 <script>
-const fmt = (c) => "$" + (Number(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const parseScaledInt = (raw) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const parts = s.split(".");
+  const whole = BigInt(parts[0] || "0");
+  const frac = ((parts[1] || "") + "00").slice(0, 2);
+  return whole * 100n + BigInt(frac);
+};
+const fmt = (c) => {
+  const neg = c < 0n;
+  const abs = neg ? -c : c;
+  const whole = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const cents = (abs % 100n).toString().padStart(2, "0");
+  return (neg ? "-$" : "$") + whole + "." + cents;
+};
 let lastRow = {};
 function calc() {
-  const toCents = (id) => BigInt(Math.round((parseFloat(document.getElementById(id).value) || 0) * 100));
-  const toBps = (id) => BigInt(Math.round((parseFloat(document.getElementById(id).value) || 0) * 100));
-  const cost = toCents("cost"), totalAdd = toCents("totalAdd"), cap = toCents("cap"), phase = toCents("phase");
-  const bonusBps = toBps("bonus"), taxBps = toBps("tax");
+  const cost = parseScaledInt(document.getElementById("cost").value);
+  const totalAdd = parseScaledInt(document.getElementById("totalAdd").value);
+  const cap = parseScaledInt(document.getElementById("cap").value);
+  const phase = parseScaledInt(document.getElementById("phase").value);
+  const bonusBps = parseScaledInt(document.getElementById("bonus").value);
+  const taxBps = parseScaledInt(document.getElementById("tax").value);
   const reduction = totalAdd > phase ? totalAdd - phase : 0n;
   const effCap = cap > reduction ? cap - reduction : 0n;
   const d179 = cost < effCap ? cost : effCap;
@@ -75,17 +104,27 @@ function calc() {
   document.getElementById("outTotal").textContent = fmt(dTotal);
   document.getElementById("outSave").textContent = fmt(savings);
   lastRow = { cost: fmt(cost), d179: fmt(d179), dBonus: fmt(dBonus), dTotal: fmt(dTotal), savings: fmt(savings) };
+  calc1099();
+}
+function calc1099() {
+  const paid = parseScaledInt(document.getElementById("necPaid").value);
+  const thresh = parseScaledInt(document.getElementById("necThresh").value);
+  const tinValid = document.getElementById("necTin").value === "yes";
+  const req = paid >= thresh;
+  const withhold = (!tinValid && req) ? (paid * 2400n) / 10000n : 0n;
+  document.getElementById("outNecReq").textContent = req ? "1099-NEC REQUIRED (Jan 31)" : "EXEMPT (Below Threshold)";
+  document.getElementById("outNecWh").textContent = fmt(withhold);
 }
 function dlCsv() {
-  const csv = "Standard,Equipment_Cost,Sec179_Deduction,Bonus_Depreciation,Total_WriteOff,Cash_Tax_Savings\n" +
-    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${lastRow.cost}","${lastRow.d179}","${lastRow.dBonus}","${lastRow.dTotal}","${lastRow.savings}"\n`;
+  const csv = "Standard,Equipment_Cost,Sec179_Deduction,Bonus_Depreciation,Total_WriteOff,Cash_Tax_Savings,Nec1099_Status,Backup_Withholding\n" +
+    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${lastRow.cost}","${lastRow.d179}","${lastRow.dBonus}","${lastRow.dTotal}","${lastRow.savings}","${document.getElementById("outNecReq").textContent}","${document.getElementById("outNecWh").textContent}"\n`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  a.download = "APUMIA-Section179-Tax-Shield.csv";
+  a.download = "APUMIA-YearEnd-Tax-Shield-179-1099NEC.csv";
   a.click();
 }
-calc();
 </script>
+<script>calc();</script>
 <script src="../apumia-demo-seal.js"></script>
 <div style="max-width:760px;margin:24px auto;padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px"><a href="https://app.lava.top/products/e72dd355-94b0-4f12-913f-f624a401971e" target="_blank" style="background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px">Unlock Section 179 Shield ($249) &rarr;</a><a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" style="background:#fff;color:#0f172a;border:1px solid #94a3b8;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600">Starter Pack ($29)</a></div>
 </body>
