@@ -68,3 +68,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - ITU Radio Regulations Art. 22 EPFD Interference Margin Ledger: https://github.ioitu-epfd-interference-calculator/
 - Space Launch & In-Orbit Satellite Partial-Loss Insurance Prover: https://github.iosatellite-insurance-loss-calculator/
 - Cislunar Payload Mass & 354h Lunar-Night Power Budget Prover: https://github.iocislunar-lunar-night-calculator/
+
+## APUMIA Zero-PII Verification Bridge SDK (`POST https://apumia.space`)
+- **Python (5 lines):** `import hashlib,requests;h=lambda s:hashlib.sha256(s.encode()).hexdigest();r=requests.post("https://apumia.space",json={"formula_sha256":h("F1"),"inputs_sha256":h("I1"),"output_sha256":h("O1"),"engine_tag":"py-i128"}).json();print(r["markdown_badge"])`
+- **TypeScript / Edge:** `const r=await(await fetch("https://apumia.space",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({formula_sha256,inputs_sha256,output_sha256,engine_tag:"ts-bigint"})})).json();`
