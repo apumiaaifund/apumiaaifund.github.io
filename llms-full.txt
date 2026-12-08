@@ -64,3 +64,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - BESS Battery SOH Degradation & Availability LD Prover: https://github.iobess-degradation-ld-calculator/
 - Telecom Wholesale Roaming IOT Tiered True-Up & SDR Ledger: https://github.iotelecom-roaming-iot-calculator/
 - IRC §664 Charitable Remainder Trust (CRUT) & UPMIFA Prover: https://github.iocrt-charitable-trust-calculator/
+- Space-Track CDM Collision Probability & Delta-V Budget Prover: https://github.iosatellite-conjunction-deltav-calculator/
+- ITU Radio Regulations Art. 22 EPFD Interference Margin Ledger: https://github.ioitu-epfd-interference-calculator/
+- Space Launch & In-Orbit Satellite Partial-Loss Insurance Prover: https://github.iosatellite-insurance-loss-calculator/
+- Cislunar Payload Mass & 354h Lunar-Night Power Budget Prover: https://github.iocislunar-lunar-night-calculator/
