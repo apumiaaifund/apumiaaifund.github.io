@@ -56,3 +56,7 @@ Submit an operational bottleneck at https://github.io#grant for an instant `apum
 - Oil, Gas & Lithium JOA Unitization Redetermination Prover: https://github.iojoa-unitization-redetermination-calculator/
 - Reinsurance Sliding-Scale Commission & Loss-Corridor Prover: https://github.ioreinsurance-sliding-commission-calculator/
 - M&A Net Working Capital Peg, Earn-Out & Escrow True-Up Prover: https://github.ioma-working-capital-peg-calculator/
+- LSTA/LMA SOFR & SONIA Compounded Interest Verifier (Zero-Float): https://github.iosyndicated-sofr-interest-calculator/
+- Aircraft Lease Maintenance Reserve & Redelivery Prover: https://github.ioaircraft-maintenance-reserve-calculator/
+- Corporate VPPA Strike-vs-Spot Settlement Ledger (CfD): https://github.iocorporate-vppa-settlement-calculator/
+- Film, Gaming & R&D Tax Credit Qualifying Spend Verifier: https://github.ioproduction-rd-tax-credit-calculator/
