@@ -37,6 +37,18 @@ button{margin-top:16px;background:#0f172a;color:#fff;border:0;padding:11px 18px;
   <div id="out" class="res"></div>
 </div>
 
+<div class="card">
+  <h2 style="margin:0 0 6px;font-size:18px">Live Pre-Flight MCP Action Gate (Ed25519 Clearance Token)</h2>
+  <p style="margin:0 0 10px;font-size:13px;color:#475569">Test real-time policy enforcement via <code>apumia.space/mcp</code> (<code>preflight_action_gate</code>) before an autonomous agent executes spend or PII export.</p>
+  <label>Action Type<select id="pfAct" style="width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px"><option value="payment">payment</option><option value="data_export">data_export</option><option value="contract_sign">contract_sign</option></select></label>
+  <label>Action Amount (Cents, e.g. 250000 = $2,500)<input id="pfAmt" type="number" value="250000"></label>
+  <label>Session Budget Cap (Cents, e.g. 500000 = $5,000)<input id="pfCap" type="number" value="500000"></label>
+  <label>Jurisdiction<select id="pfJur" style="width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px"><option value="US">US (FinCEN BSA / HIPAA)</option><option value="EU">EU (EU AI Act Art. 14 / GDPR)</option></select></label>
+  <label>Contains PII / PHI?<select id="pfPhi" style="width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px"><option value="no">No</option><option value="yes">Yes</option></select></label>
+  <label>Signed BAA / DPA Active?<select id="pfBaa" style="width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px"><option value="yes">Yes</option><option value="no">No</option></select></label>
+  <button type="button" onclick="testPreflight()">Verify Pre-Flight Gate &amp; Issue Ed25519 Token</button>
+  <div id="pfOut" class="res"></div>
+</div>
 <div class="cta">
   <div style="font-weight:700;font-size:16px;color:#0f172a;margin-bottom:6px">Deploy Deterministic AgentSpend Firewall ($299)</div>
   <div style="font-size:14px;color:#334155;margin-bottom:12px">Enforce hard integer-cent HALT_BREACH circuit breakers, per-session spend caps, and W3C Ed25519 audit logs across MCP &amp; LLM agents.</div>
@@ -66,5 +78,6 @@ async function calcBurn() {
     `<strong>Zero-PII SHA-256 Policy Digest:</strong> <code style="font-size:12px;word-break:break-all">${hex}</code>`;
 }
 </script>
+<script src="./preflight-gate.js"></script>
 </body>
 </html>
