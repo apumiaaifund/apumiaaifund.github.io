@@ -1,1 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>IRC 1031 Like-Kind Exchange &amp; Boot Calculator — APUMIA</title><link rel="canonical" href="https://apumiaaifund.github.io/irc-1031-exchange-calculator/"><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#0f172a}input{width:100%;padding:9px;margin:6px 0 12px;border:1px solid #94a3b8;border-radius:6px}button{background:#0f172a;color:#fff;border:0;padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer}.box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:18px;margin:18px 0}</style></head><body><p><a href="https://apumiaaifund.github.io/">&larr; APUMIA Audit Hub</a></p><h1>IRC &sect;1031 Real Estate Like-Kind Exchange &amp; Taxable Boot Calculator</h1><div class="box"><label>Relinquished Property Value (USD)</label><input id="rv" type="number" value="2500000"><label>Replacement Property Value (USD)</label><input id="rp" type="number" value="2750000"><label>Days Since Sale Closing (45-Day ID / 180-Day Close)</label><input id="dy" type="number" value="38"><button onclick="run()">Verify 1031 Tax Deferral &amp; Boot</button><p id="out"></p></div><div class="box"><a href="https://app.lava.top/products/39f2d74f-733f-4dbf-aeae-bb8d6eb6c37c" target="_blank" style="background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px">Unlock IRC 1031 Escrow Ledger ($499) &rarr;</a><a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" style="border:1px solid #94a3b8;color:#0f172a;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600">Starter Pack ($29)</a></div><script>function run(){const r=BigInt(rv.value||0)*100n,n=BigInt(rp.value||0)*100n,d=parseInt(dy.value||0),boot=r>n?(r-n):0n,ok=d<=180&&boot===0n;out.innerHTML="<strong>Tax Deferral Status:</strong> "+(ok?"FULL_1031_DEFERRAL_ELIGIBLE":"TAXABLE_BOOT_OR_WINDOW_EXPOSURE")+" | <strong>Taxable Boot:</strong> $"+(boot/100n).toLocaleString();}</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>IRC 1031 Like-Kind Exchange &amp; Boot Calculator — APUMIA</title><link rel="canonical" href="https://apumiaaifund.github.io/irc-1031-exchange-calculator/"><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#0f172a}input{width:100%;padding:9px;margin:6px 0 12px;border:1px solid #94a3b8;border-radius:6px}button{background:#0f172a;color:#fff;border:0;padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer}.box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:18px;margin:18px 0}</style></head><body><p><a href="https://apumiaaifund.github.io/">&larr; APUMIA Audit Hub</a></p><h1>IRC &sect;1031 Real Estate Like-Kind Exchange &amp; Taxable Boot Calculator</h1><div class="box"><label>Relinquished Property Value (USD)</label><input id="rv" type="number" value="2500000"><label>Replacement Property Value (USD)</label><input id="rp" type="number" value="2750000"><label>Days Since Sale Closing (45-Day ID / 180-Day Close)</label><input id="dy" type="number" value="38"><button onclick="run()">Verify 1031 Tax Deferral &amp; Boot</button><p id="out"></p></div><div class="box"><a href="https://app.lava.top/products/39f2d74f-733f-4dbf-aeae-bb8d6eb6c37c" target="_blank" style="background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:8px">Unlock IRC 1031 Escrow Ledger ($499) &rarr;</a><a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" style="border:1px solid #94a3b8;color:#0f172a;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600">Starter Pack ($29)</a></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+  <button type="button" onclick="dlCsv1031()" style="background:#0f172a;color:#fff;border:none;padding:10px 14px;border-radius:6px;font-weight:600;cursor:pointer">Download CSV Audit Workpaper</button>
+  <button type="button" onclick="window.print()" style="background:#fff;color:#0f172a;border:1px solid #94a3b8;padding:10px 14px;border-radius:6px;font-weight:600;cursor:pointer">Print / Save PDF</button>
+</div>
+<script>
+const parseCents1031 = (raw) => {
+  const s = String(raw || "").trim().replace(/[^0-9.]/g, "");
+  if (!s) return 0n;
+  const parts = s.split(".");
+  const whole = BigInt(parts[0] || "0");
+  const frac = ((parts[1] || "") + "00").slice(0, 2);
+  return whole * 100n + BigInt(frac);
+};
+const fmt1031 = (c) => {
+  const whole = (c / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const cents = (c % 100n).toString().padStart(2, "0");
+  return "$" + whole + "." + cents;
+};
+let last1031 = {};
+function run() {
+  const r = parseCents1031(rv.value);
+  const n = parseCents1031(rp.value);
+  const d = Math.max(0, parseInt(String(dy.value || "0").replace(/[^0-9]/g, ""), 10) || 0);
+  const boot = r > n ? (r - n) : 0n;
+  const idStatus = d <= 45 ? "WITHIN_45D_ID_WINDOW" : (d <= 180 ? "PAST_45D_ID_VERIFY_WRITTEN_ID" : "EXPIRED_180D_WINDOW");
+  const ok = d <= 180 && boot === 0n;
+  const status = ok ? "FULL_1031_DEFERRAL_ELIGIBLE" : "TAXABLE_BOOT_OR_WINDOW_EXPOSURE";
+  out.innerHTML =
+    "<strong>Tax Deferral Status:</strong> " + status +
+    " | <strong>45/180-Day Window:</strong> " + idStatus + " (" + d + "/180d)" +
+    " | <strong>Taxable Boot:</strong> " + fmt1031(boot);
+  last1031 = { rel: fmt1031(r), rep: fmt1031(n), days: d, idStatus, boot: fmt1031(boot), status };
+}
+function dlCsv1031() {
+  run();
+  const csv = "Standard,Relinquished_Value,Replacement_Value,Days_Elapsed,Deadline_Status,Taxable_Boot,Deferral_Verdict\n" +
+    `APUMIA_UNIFIED_AUDIT_RECORD_v1.0,"${last1031.rel}","${last1031.rep}",${last1031.days},"${last1031.idStatus}","${last1031.boot}","${last1031.status}"\n`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "APUMIA-IRC1031-Exchange-Audit.csv";
+  a.click();
+}
+run();
+</script>
+<script src="../apumia-demo-seal.js"></script>
+</body></html>
