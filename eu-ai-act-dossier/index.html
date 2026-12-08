@@ -39,16 +39,28 @@ async function sha256(txt) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
   return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
 }
+function parseBigIntDigits(raw) {
+  const d = String(raw || "").trim().split(".")[0].replace(/[^0-9]/g, "");
+  return d ? BigInt(d) : 0n;
+}
 async function buildDossier() {
   const provider = document.getElementById("provider").value.trim() || "Unspecified Provider";
   const sysname = document.getElementById("sysname").value.trim() || "AI System";
   const risk = document.getElementById("risk").value;
-  const turnover = Math.round(parseFloat(document.getElementById("turnover").value || "0"));
+  const turnoverEur = parseBigIntDigits(document.getElementById("turnover").value);
   const fields = ["art9", "art10", "art14", "art15"].map(id => document.getElementById(id).value.trim());
   const filled = fields.filter(x => x.length >= 20).length;
   const readinessBps = filled * 2500;
-  const art99PctCap = Math.round(turnover * 0.03);
-  const art99MaxEur = Math.max(15000000, art99PctCap);
+  const cfg = risk.toLowerCase().includes("prohibit")
+    ? { floor: 35000000n, bps: 700n }
+    : (risk.toLowerCase().includes("limited") || risk.toLowerCase().includes("minimal"))
+      ? { floor: 7500000n, bps: 150n }
+      : { floor: 15000000n, bps: 300n };
+  const art99PctCapBig = (turnoverEur * cfg.bps) / 10000n;
+  const art99MaxEurBig = art99PctCapBig > cfg.floor ? art99PctCapBig : cfg.floor;
+  const turnover = Number(turnoverEur);
+  const art99PctCap = Number(art99PctCapBig);
+  const art99MaxEur = Number(art99MaxEurBig);
   const ts = new Date().toISOString();
   const payload = {
     standard: "Regulation (EU) 2024/1689 (EU AI Act) — Annex IV Technical Documentation",
