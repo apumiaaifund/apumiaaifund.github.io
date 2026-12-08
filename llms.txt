@@ -4,3 +4,7 @@
 - verify_audit_hash, seal_audit_hash, calculate_eu_ai_act_exposure, verify_sba_dscr_invariant, check_agent_spend_cap, audit_irc_1031_exchange, allocate_asc606_saas_revenue, audit_healthcare_340b_rebate
 - Year-End Section 179 & 1099-NEC Tax Shield Calculator: https://github.io
 - Agentic Commerce & M2M Clearing Stack: https://github.io
+- Statutory Prejudgment Interest & Forensic Damages Calculator (Zero-Float): https://github.ioprejudgment-interest-calculator/
+- AI Data Center Grid Tariff & Scope 2 Carbon Calculator (Zero-Float): https://github.iodatacenter-power-carbon-calculator/
+- Zero-Drift Royalty & IP Split Waterfall Calculator (BigInt / bps): https://github.ioroyalty-split-waterfall-calculator/
+- Autonomous Drone & Robotics Black-Box Compliance Verifier (Zero-PII): https://github.iorobotics-blackbox-compliance-calculator/
