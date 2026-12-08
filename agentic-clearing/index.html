@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APUMIA Agentic Commerce &amp; M2M Clearing Stack (Zero-Float Rust + Ed25519)</title>
+<meta name="description" content="Deterministic Machine-to-Machine (M2M) split-clearing, Pre-Flight spend circuit breaker, 3-Way Match, and Ed25519 clearing receipts for autonomous AI agents.">
+<link rel="canonical" href="https://github.io">
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:32px auto;padding:0 18px;color:#0f172a;line-height:1.6}
+.card{border:1px solid #cbd5e1;border-radius:10px;padding:20px;margin:16px 0;background:#f8fafc}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #94a3b8;border-radius:6px}
+button{margin-top:14px;background:#0f172a;color:#fff;border:0;padding:11px 16px;border-radius:6px;font-weight:600;cursor:pointer}
+.res{margin-top:14px;padding:14px;background:#fff;border-left:4px solid #16a34a;border-radius:6px;display:none}
+.btn{display:inline-block;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;margin:6px 8px 0 0}</style></head><body>
+<div><a href="https://github.io" style="color:#1d4ed8;text-decoration:none">&larr; APUMIA Hub</a> | <a href="https://github.io" style="color:#1d4ed8;text-decoration:none">Enterprise Trust Center</a></div>
+<h1>APUMIA Agentic Commerce &amp; M2M Clearing Stack</h1>
+<p>Zero-Float <code>i128</code> &amp; basis-point (<code>bps</code>) clearing kernel, Pre-Flight spend firewall, and W3C Ed25519 clearing receipts for autonomous AI agents and B2B marketplaces.</p>
+<div class="card"><h2 style="margin:0 0 6px;font-size:18px">Live M2M Atomic Split-Clearing Simulator (<code>apumia.space/mcp</code>)</h2>
+<label>Counterparty Agent ID<input id="cPeer" type="text" value="agent_vendor_01"></label>
+<label>Gross Settlement Amount (Cents, e.g. 250000 = $2,500.00)<input id="cGross" type="number" value="250000"></label>
+<label>Platform Clearing Fee (bps, e.g. 250 = 2.50%)<input id="cFee" type="number" value="250"></label>
+<label>Tax / Escrow Reserve Holdback (bps, e.g. 500 = 5.00%)<input id="cRes" type="number" value="500"></label>
+<button type="button" onclick="runM2MClear()">Execute Atomic Clearing &amp; Sign Ed25519 Receipt</button>
+<div id="clrOut" class="res"></div></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:17px">Full M2M Clearing &amp; Agentic Commerce Product Ladder</h2>
+<a class="btn" style="background:#1d4ed8;color:#fff" href="https://lava.top" target="_blank">Institutional Rust Clearing Suite ($4,900) &rarr;</a>
+<a class="btn" style="background:#0f172a;color:#fff" href="https://lava.top" target="_blank">AgentSpend Firewall ($299)</a>
+<a class="btn" style="background:#fff;color:#0f172a;border:1px solid #94a3b8" href="https://lava.top" target="_blank">Merchant Fee Auditor ($249)</a>
+<a class="btn" style="background:#fff;color:#0f172a;border:1px solid #94a3b8" href="https://lava.top" target="_blank">MCP &amp; DocGen Suite ($149)</a></div>
+<script src="./m2m-clear.js"></script><script src="../apumia-demo-seal.js"></script></body></html>
