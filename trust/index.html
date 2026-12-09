@@ -1,0 +1,67 @@
+
+
+<section id="enterprise-faq" style="margin:28px 0;padding:24px;background:#0b1120;border:1px solid #334155;border-radius:14px;color:#e2e8f0;line-height:1.6;">
+  <div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">ENTERPRISE PROCUREMENT &amp; EXHAUSTIVE ARCHITECTURE FAQ</div>
+  <h2 style="margin:0 0 14px 0;font-size:22px;color:#fff;">CISO, CFO &amp; Auditor Reference: Component Matrix, Inter-Departmental Graph &amp; Unasked Edge Cases</h2>
+
+  <div style="background:#111827;border:1px solid #1d4ed8;border-radius:10px;padding:16px;margin-bottom:18px;">
+    <h3 style="margin:0 0 8px 0;font-size:16px;color:#93c5fd;">1. Enterprise Procurement &amp; Zero-Custody Security Note</h3>
+    <p style="margin:0 0 8px 0;font-size:13.5px;color:#cbd5e1;"><strong>Zero-Data-Custody Architecture:</strong> APUMIA computational cores (<code>Rust 2021 #![forbid(unsafe_code)]</code>, WASM, and air-gapped HTML/JS bundles) execute 100% inside the customer perimeter. Zero PII, PHI, or ledger rows are ever transmitted to APUMIA servers—only client-computed SHA-256 digests touch the public notary. Cloud vendor SOC 2 data-custody audits do not apply to self-hosted air-gapped binaries.</p>
+    <p style="margin:0;font-size:13.5px;color:#cbd5e1;"><strong>Procurement &amp; Onboarding:</strong> Immediate self-serve licensing ($29–$4,900+) is processed via Merchant of Record (<code>Lava.top</code>) with instant automated tax invoicing. For Tier-1 corporate procurement requiring Wire transfer, MSA, or IRS Form W-8BEN, contact the desk via the portal configurator.</p>
+  </div>
+
+  <h3 style="margin:0 0 10px 0;font-size:16px;color:#fff;">2. What Each Element Delivers Individually &amp; What Questions It Answers</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:20px;font-size:13px;">
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#60a5fa;">DEPT 01: Treasury &amp; i128 Clearing</strong><br>
+      <em>Solves:</em> IEEE-754 floating-point rounding drift in ledgers, haircuts, and liquidity stress tests.<br>
+      <em>Answers:</em> "Do our multi-party cent allocations balance to the exact integer without losing a single cent?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#34d399;">DEPT 02: US Tax, Payroll &amp; SBA Audit</strong><br>
+      <em>Solves:</em> IRC Sec. 179 depreciation, 1099-NEC thresholds, Davis-Bacon WH-347 overtime, 3-Way Match, and 1.25x DSCR covenants.<br>
+      <em>Answers:</em> "Will our payroll, vendor invoices, and SBA loan covenants survive an IRS/DOL/bank audit?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#a78bfa;">DEPT 03: M&amp;A, Cap Table &amp; Real Estate</strong><br>
+      <em>Solves:</em> ESOP / IRC 409A liquidation waterfalls, IRC §1031 45/180-day escrow boot, and ASC 606 SaaS revenue recognition.<br>
+      <em>Answers:</em> "Are M&amp;A payout tiers and deferred revenue schedules mathematically conserved?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#fbbf24;">DEPT 04: EU &amp; Global Regulatory</strong><br>
+      <em>Solves:</em> EU AI Act Annex IV dossiers, DORA/NIS2 4h/72h/30d incident SLAs, CBAM embedded carbon, and FuelEU Maritime.<br>
+      <em>Answers:</em> "Can we prove statutory conformity before a European supervisory inspection or border filing?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#f87171;">DEPT 05: Zero-PII Healthcare</strong><br>
+      <em>Solves:</em> 340B ceiling price &amp; PBM rebate variance, 45 CFR 164.502(e) HIPAA-BAA penalties, and offline claim scrubbing.<br>
+      <em>Answers:</em> "Can we audit clinical and pharmacy rebates without exposing patient PHI to external clouds?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#2dd4bf;">DEPT 06: AI Agent &amp; Field Ops</strong><br>
+      <em>Solves:</em> Single-call <code>apumia_verify</code> MCP server, hard-cap <code>AgentSpend</code> firewalls, and offline edge telemetry.<br>
+      <em>Answers:</em> "How do we stop an autonomous LLM agent from hallucinating math or exceeding spend caps?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#93c5fd;">DEPT 07: Orchestration, Policy &amp; Witness</strong><br>
+      <em>Solves:</em> Multi-step <code>apumia_chain</code> DAG pipelines, <code>CLEARANCE_TOKEN</code> (<code>ALLOW</code>/<code>HALT_BREACH</code>), and dual anchoring (GitHub Merkle + Bitcoin OpenTimestamps).<br>
+      <em>Answers:</em> "How do we chain multiple departments into one transaction and prove in court when it occurred?"
+    </div>
+    <div style="background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;">
+      <strong style="color:#c084fc;">Cryptographic Perimeter &amp; Auto-Key Rotation</strong><br>
+      <em>Solves:</em> Autonomous monthly Ed25519 operational key rotation, payload flood protection, and strict browser CSP isolation.<br>
+      <em>Answers:</em> "How does the verification node prevent key aging, injection, and DoS without manual intervention?"
+    </div>
+  </div>
+
+  <h3 style="margin:0 0 8px 0;font-size:16px;color:#fff;">3. How All Departments Connect Into One Unified System</h3>
+  <p style="margin:0 0 16px 0;font-size:13.5px;color:#cbd5e1;">An enterprise ERP or LLM agent invokes <code>apumia_chain</code> over Streamable HTTP MCP (<code>https://apumia.space</code>). Step 1 validates deal/tax invariants (Depts 02–05) &rarr; Step 2 verifies cent conservation and spend limits (Depts 01 &amp; 06) &rarr; Step 3 (Dept 07) issues a single cryptographic <code>CLEARANCE_TOKEN</code> (<code>ALLOW</code> or <code>HALT_BREACH</code>) sealed with W3C <code>Ed25519</code> and anchored every 15 minutes to GitHub Merkle Log &amp; Bitcoin OpenTimestamps.</p>
+
+  <h3 style="margin:0 0 8px 0;font-size:16px;color:#fff;">4. Answers to Unasked Critical Questions (Edge Cases &amp; Continuity)</h3>
+  <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#cbd5e1;">
+    <li><strong>What if APUMIA cloud endpoints are unreachable?</strong> All licensed Rust, WASM, and local HTML modules run 100% air-gapped on customer hardware. Public keys (<code>did:web:apumia.space</code>) and GitHub/Bitcoin Merkle checkpoints remain independently verifiable forever.</li>
+    <li><strong>Can a hallucinating AI agent bypass a HALT_BREACH verdict?</strong> No. Downstream payment gateways and smart contracts validate the cryptographic <code>Ed25519</code> signature on <code>CLEARANCE_TOKEN</code>; any missing or <code>HALT_BREACH</code> token blocks execution before funds move.</li>
+    <li><strong>How are historical 2026 audits verified after future key rotations?</strong> Every monthly operational key is countersigned by the root key and preserved in <code>/.well-known/notary.json</code> for permanent backward verification.</li>
+    <li><strong>Does APUMIA replace a licensed CPA or legal counsel?</strong> No. APUMIA provides deterministic mathematical verification and immutable audit records; statutory sign-off remains with your licensed CPA or legal counsel.</li>
+  </ul>
+</section>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="OPQewasRZuECH_8dl06OXfmRewskPfjRIGhKewSxRGA" />
+  <meta name="google-site-verification" content="VLjLUbEsOJMGmI6y4WxQQ65ZkyKyX88ue0NKUmldLgA" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APUMIA SMB & CPA Audit Hub — Deterministic Infrastructure</title>
+<style>
+  :root { --bg:#060913; --card:#0d1424; --border:#1e293b; --accent:#10b981; --space:#38bdf8; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:36px 20px; }
+  .hero { background:linear-gradient(135deg,#0f172a 0%,#091e2c 100%); border:1px solid var(--border); border-radius:16px; padding:40px; margin-bottom:32px; }
+  .pill { display:inline-block; background:rgba(56,189,248,.12); color:var(--space); border:1px solid rgba(56,189,248,.35); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.5px; }
+  h1 { font-size:34px; margin:14px 0 12px; line-height:1.2; }
+  .sub { color:var(--muted); font-size:17px; max-width:820px; margin:0 0 24px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:24px; }
+  .stat { background:rgba(15,23,42,.75); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .stat b { display:block; font-size:22px; color:var(--accent); }
+  .grant-box { background:var(--card); border:1px solid #10b98155; border-radius:16px; padding:32px; margin-bottom:36px; }
+  .grid-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+  input, select, textarea { width:100%; background:#060913; border:1px solid var(--border); color:#fff; padding:12px; border-radius:8px; font-size:14px; }
+  textarea { grid-column:1/-1; min-height:86px; }
+  .submit-grant { background:var(--accent); color:#042f1e; border:none; padding:14px 24px; border-radius:8px; font-weight:800; font-size:15px; cursor:pointer; margin-top:12px; }
+  .catalog { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+  .tag { font-size:11px; color:var(--space); font-weight:700; letter-spacing:.5px; }
+  .card h3 { margin:8px 0; font-size:18px; }
+  .card p { color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn-buy { background:var(--space); color:#062032; text-decoration:none; padding:9px 14px; border-radius:7px; font-weight:700; font-size:13px; }
+  .btn-grant { background:rgba(16,185,129,.15); color:var(--accent); border:1px solid rgba(16,185,129,.4); padding:8px 12px; border-radius:7px; font-weight:700; font-size:13px; cursor:pointer; }
+  .btn-code { color:var(--muted); text-decoration:none; padding:8px 10px; font-size:13px; }
+  @media(max-width:700px){ .grid-form{ grid-template-columns:1fr; } }
+</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+<div style="background:#0f172a;border:1px solid #16a34a;border-radius:10px;padding:14px 18px;margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><div><strong style="color:#4ade80;font-size:15px;">⚡ Entry Offer: APUMIA Audit &amp; Compliance Starter Pack ($29)</strong><div style="color:#cbd5e1;font-size:13px;margin-top:4px;">Zero-Float CLI + Offline Browser PDF/CSV Audit Exporter + SHA-256 Ed25519 Proof Seal (<a href="https://github.com/apumiaaifund/apumia-starter-audit-pack" target="_blank" rel="noopener" style="color:#38bdf8;">Private GitHub Repo</a>)</div></div><a href="https://app.lava.top/products/d6c0e371-17c2-4f6f-a418-8e23840ad2c5" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;text-decoration:none;padding:9px 16px;border-radius:7px;font-weight:700;font-size:14px;white-space:nowrap;">Get Starter Pack ($29) &rarr;</a></div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">APUMIA SMB &amp; CPA AUTONOMY HUB • AIR-GAPPED AUDIT &amp; COMPLIANCE SUITE</span>
+    <h1>Zero-Error Tax, Payroll &amp; SBA Loan Audit Software for US Small Businesses &amp; CPAs.</h1>
+<div id="live-pulse" style="display:flex;flex-wrap:wrap;gap:14px;background:#060913;border:1px solid #10b98144;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13px">
+  <span>🟢 <b>Edge Pulse:</b></span>
+  <span>Systems: <b id="p_sys">56</b></span>
+  <span>• Bank-Ready Plans Issued: <b id="p_gr" style="color:#10b981">1</b></span>
+  <span>• Capital Justified: <b id="p_cap" style="color:#38bdf8">$85,000</b></span>
+  <span>• SHA-256 Proofs: <b id="p_st">1</b></span>
+</div>
+<script>
+fetch("https://ainotary-edge.apumia-notary.workers.dev/v1/stats").then(r=>r.json()).then(d=>{
+  if(d.systems) document.getElementById("p_sys").textContent=d.systems;
+  document.getElementById("p_gr").textContent=d.grants_issued||0;
+  document.getElementById("p_cap").textContent="$"+(d.capital_justified_usd||0).toLocaleString();
+  document.getElementById("p_st").textContent=d.sha256_stamps||0;
+}).catch(()=>{});
+</script>
+    <p class="sub">Eliminate spreadsheet rounding drift, IRS 1099/WH-347 penalties, and processor overcharges with 100% air-gapped, browser-local audit engines. No client data ever leaves your device—every report is sealed with a bank-ready SHA-256 verification hash.</p>
+    <div style="margin-bottom:20px"></div>
+<div class="stats">
+      <div class="stat"><b>Live Ecosystem</b><span>Autonomous & Zero-Server</span></div>
+      <div class="stat"><b>100% Deterministic</b><span>Zero-Float Decimal & Rust Core</span></div>
+      <div class="stat"><b>Bank-Ready Audit Plans</b><span>Submit a real bottleneck → Get instant key</span></div>
+    </div>
+  </div>
+
+  <div style="background:#0d1424;border:1px solid #38bdf855;border-radius:14px;padding:24px;margin:24px 0">
+  <div style="color:#38bdf8;font-size:12px;font-weight:800;letter-spacing:.5px"><div style="background:#0f172a;border:1px solid #10b981;border-radius:14px;padding:18px;margin:18px 0"><div style="background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;padding:14px 18px;border-radius:10px;margin:16px 0;border:1px solid #3b82f6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div><strong style="color:#93c5fd">DECEMBER TAX DEADLINE (DEC 31):</strong> <span>Verify IRC Section 179 Equipment Depreciation &amp; 1099-NEC Compliance offline before year-end close.</span></div><div><a href="https://apumiaaifund.github.io/section-179-depreciation-calculator/" style="background:#fff;color:#0f172a;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;margin-right:8px">Run Sec. 179 Calculator</a><a href="https://app.lava.top/products/e72dd355-94b0-4f12-913f-f624a401971e" target="_blank" style="background:#2563eb;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px">Get Year-End Tax Shield ($249) &nearr;</a></div></div>
+<div style="color:#10b981;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:6px">🇺🇸 US ENTERPRISE &amp; SMB FLAGSHIP SUITE ($399–$499)</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><div style="background:#090d16;border:1px solid #1f2937;border-radius:10px;padding:14px"><b><div style="border:1px solid #38bdf866;background:#091326;border-radius:12px;padding:16px;margin:16px 0"><strong>US ENTERPRISE &amp; M&amp;A FULL-STACK BUNDLE ($999 — SAVE $298):</strong> Get all 3 Flagship Cores (Compliance OS + DealGuard + InsureProof, $1,297 value) — Offline Desktop Web-App + PDF/CSV Audit Exporter (No coding required) &rarr; <a href="https://app.lava.top/products/7f76c41c-cc31-4130-bb8e-636d47e7749c" target="_blank" rel="noopener" style="color:#10b981;font-weight:700">Unlock Full Triad Bundle ($999) &nearr;</a></div>
+APUMIA Compliance OS ($499)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0 10px">Unified Fine-Exposure &amp; Multi-Regulator Audit (DOT, NFPA 96, EPA FOG, ASME A17.1, FIFRA, Liens). • <a href="https://apumiaaifund.github.io/wh347-overtime-calculator/" style="color:#38bdf8">Free WH-347 Audit ↗</a> • <a href="1099-misclassification-calculator/" style="color:#fbbf24;text-decoration:none;font-weight:700">Free 1099 vs. W-2 Audit ↗</a></p><a href="https://apumiaaifund.github.io/compliance-os-demo/" target="_blank" style="color:#38bdf8;font-size:13px;font-weight:700">Live Scanner ↗</a> &bull; <a href="https://app.lava.top/products/0e50d35b-a58e-438a-b35e-98094d1de60e" target="_blank" style="color:#10b981;font-size:13px;font-weight:700">Get Core ($499) ↗</a></div><div style="background:#090d16;border:1px solid #1f2937;border-radius:10px;padding:14px"><b>APUMIA DealGuard ($399)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0 10px">Zero-Float US Small Business M&amp;A &amp; SBA 7(a) Due Diligence &amp; 1.25x DSCR Verifier. • <a href="https://apumiaaifund.github.io/sba-dscr-calculator/" style="color:#38bdf8">Free 1.25x DSCR Check ↗</a> &bull; <a href="executive-materiality-filter/" style="color:#38bdf8;text-decoration:none">Free Executive Materiality Filter (ISA 320) &#8599;</a> &bull; <a href="closing-binder/" style="color:#10b981;text-decoration:none;font-weight:600">Year-End &amp; Bank Closing Binder &#8599;</a></p><a href="https://apumiaaifund.github.io/deal-guard-demo/" target="_blank" style="color:#38bdf8;font-size:13px;font-weight:700">Live Verifier ↗</a> &bull; <a href="https://app.lava.top/products/cf81703d-737e-4804-bdab-48163b7c5154" target="_blank" style="color:#10b981;font-size:13px;font-weight:700">Get Core ($399) ↗</a></div><div style="background:#090d16;border:1px solid #1f2937;border-radius:10px;padding:14px"><b>APUMIA InsureProof ($399)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0 10px">Cryptographic Commercial Insurance Risk-Proof Passport for 15%–25% Renewal Credits. • <a href="https://apumiaaifund.github.io/insurance-renewal-calculator/" style="color:#38bdf8">Free Renewal Credit Check ↗</a></p><a href="https://apumiaaifund.github.io/insure-proof-demo/" target="_blank" style="color:#38bdf8;font-size:13px;font-weight:700">Live Passport ↗</a> &bull; <a href="https://app.lava.top/products/57a3163c-41b4-49b2-85f5-596ee58e1293" target="_blank" style="color:#10b981;font-size:13px;font-weight:700">Get Core ($399) ↗</a></div></div></div><script>fetch("https://workers.dev").then(r=>r.json()).then(d=>{const el=document.getElementById("live-sys");if(el&&d.systems)el.textContent=d.systems;}).catch(()=>{});</script>
+  <div style="color:#f59e0b;font-size:12px;font-weight:800;letter-spacing:.5px">FOR US CPAs, BOOKKEEPERS &amp; FRACTIONAL CFOs</div>
+  <h2 style="margin:6px 0 8px">Manage 20–80 Small Business Clients with One Deterministic Audit Suite</h2>
+  <p style="color:#94a3b8;margin:0 0 16px">Generate bank-ready <b>APUMIA-BP-2026</b> financial plans (with DSCR &amp; SHA-256 seals) and run air-gapped <b>3-Way Match</b>, <b>Certified Payroll WH-347</b>, and <b>Merchant Fee</b> audits across your entire client portfolio. <a href="https://apumiaaifund.github.io/cpa-suite/" style="color:#38bdf8">Calculate Practice ROI ↗</a></p>
+  <a href="https://app.lava.top/products/d84a01cd-2001-4a64-bae1-037347fdbe58" target="_blank" style="display:inline-block;background:#f59e0b;color:#1c1103;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:800;font-size:14px">Get Multi-Client CPA &amp; Auditor Pro License ($199) ↗</a>
+</div>
+<h2 style="margin-bottom:16px">Autonomous Solutions Catalog (Live Verified Systems)</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px"><div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px"><b><div class="card" style="border:1px solid #38bdf8;"><span class="badge">INSTITUTIONAL RUST 2021 • #![forbid(unsafe_code)] • AIR-GAPPED</span><h3>APUMIA Institutional Rust Treasury &amp; Clearing Suite ($4,900)</h3><p>128-bit integer-cent (i128) &amp; bps clearing, haircut conservation, and HALT_BREACH circuit breaker with zero external crate dependencies and W3C Ed25519 proof digests.</p><a class="btn-buy" href="https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455" target="_blank" rel="noopener">Acquire Institutional License ($4,900) &nearr;</a></div>
+<div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:1px solid #38bdf8;border-radius:12px;padding:22px;margin:20px 0;color:#f8fafc;">
+  <div style="font-size:12px;font-weight:700;color:#38bdf8;letter-spacing:0.06em;margin-bottom:6px;">ENTERPRISE PLATFORM LAYER &bull; DETERMINISTIC MICROKERNEL OS (v2026)</div>
+  <h2 style="margin:0 0 8px 0;font-size:21px;color:#fff;">APUMIA Enterprise Microkernel &amp; Multi-Cartridge Suite ($4,900+)</h2>
+  <p style="margin:0 0 14px 0;font-size:14px;color:#cbd5e1;">Unified air-gapped deployment combining the Immutable Cryptographic Kernel (W3C Ed25519 + Rust 2021 <code>i128</code> Zero-Float + Z3 Pre-Flight Policy Gate) with all US &amp; EU Statutory Rule Cartridges (EU AI Act Annex IV, CBAM, SEC/SBA, FinCEN BOI, HIPAA-BAA, IRS Sec.179/1099) and Streamable HTTP MCP Gateway.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <a href="https://app.lava.top/products/d6bcb10e-eff7-4925-bdbd-bf4f2e789455" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;text-decoration:none;padding:9px 16px;border-radius:7px;font-weight:700;font-size:13px;">Acquire Institutional Microkernel License ($4,900) &nearr;</a>
+    <a href="https://apumiaaifund.github.io/trust/" style="background:#2563eb;color:#fff;text-decoration:none;padding:9px 16px;border-radius:7px;font-weight:600;font-size:13px;">Inspect Architecture &amp; CISO Trust Center &rarr;</a>
+    <a href="https://github.io/LRadar_AI_bot?start=enterprise_microkernel" target="_blank" rel="noopener" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;padding:8px 14px;border-radius:7px;font-weight:600;font-size:13px;">Self-Service Architecture Configurator &rarr;</a>
+  </div>
+</div>
+<div class="card" style="border:2px solid #1d4ed8"><span class="badge" style="background:#dbeafe;color:#1e40af">NEW &bull; ZERO-PII DEAL ROOM &bull; ED25519</span><h3>Self-Verifying Deal &amp; Escrow Room — Counterparty Closing &amp; Ed25519 Audit ($59)</h3><p>Zero-PII counterparty reconciliation room: share frozen <code>BigInt</code> deal terms via URL <code>#fragment</code> (never sent to server) with instant WebCrypto <strong>Ed25519</strong> <code>MATCH VERIFIED</code> proof.</p><a class="btn-buy" href="https://app.lava.top/products/761c9015-47e4-42b0-892f-f54f4af80eb3" target="_blank">Buy Offline Deal Room ($59) &nearr;</a> &bull; <a href="https://apumia.space" target="_blank">Open Live Deal Room &nearr;</a></div>
+<div class="card"><span class="badge">MCP SERVER • ZERO-FLOAT DOCGEN</span><h3>APUMIA Zero-Float MCP &amp; DocGen Suite ($149)</h3><p>Automated batch JSON-to-PDF/XLSX generation, Streamable HTTP MCP gateway, and W3C Ed25519 DataIntegrityProof audit sealing.</p><a class="btn-buy" href="https://app.lava.top/products/6e67f08e-07d1-49ad-a7c5-07fdfb546989" target="_blank" rel="noopener">Get MCP &amp; DocGen Suite ($149) &nearr;</a></div>
+<div class="card"><h3><div class="card"><h3><div class="card"><h3>HIPAA-BAA &amp; HHS OCR Auditor ($449)</h3><p>Zero-Float 45 CFR 164.502(e) Vendor BAA &amp; HHS OCR Tier 1-4 Penalty Verifier.</p><a href="https://apumiaaifund.github.io/hipaa-baa-penalty-calculator/">Penalty Calculator &nearr;</a> &bull; <a href="https://app.lava.top/products/79d47619-5296-446e-8faa-db92fa864763">Get Core &nearr;</a></div>
+Carbon-CBAM Border Ledger ($499)</h3><p>Zero-Float EU Reg. 2023/956 Embedded Emissions (g CO2e) &amp; Certificate Verifier.</p><a href="https://apumiaaifund.github.io/carbon-cbam-ledger-demo/">Live Demo &nearr;</a> &bull; <a href="https://app.lava.top/products/6e56c5e9-8c33-4750-a699-cc005068d34a">Get Core &nearr;</a></div>
+<div class="card"><h3>FinCEN BOI &amp; AML Guard ($399)</h3><p>Zero-Float 31 CFR 1010.380 Beneficial Ownership (&ge;2500 bps) &amp; BSA CTR/Structuring Verifier.</p><a href="https://apumiaaifund.github.io/fincen-boi-aml-demo/">Live Demo &nearr;</a> &bull; <a href="https://app.lava.top/products/43497c7c-b630-447e-9bb7-3368ba1ccd6a">Get Core &nearr;</a></div>
+<div class="card"><h3>APUMIA Merchant & Marketplace Fee Overcharge Auditor ($249)</h3><p>Zero-Float basis-point (bps) payment processor & marketplace fee overcharge recovery engine.</p><a href="https://apumiaaifund.github.io/merchant-fee-auditor-demo/">Live Demo &nearr;</a> &bull; <a href="https://app.lava.top/products/592e0c6e-49b6-4dd9-a119-be60e5c952e1">Get Core &nearr;</a></div>
+<div class="card"><h3>APUMIA Certified Payroll & Prevailing Wage Field Guard ($299)</h3><p>Zero-Float Davis-Bacon WH-347 prevailing wage, 1.5x overtime & fringe benefit field auditor.</p><a href="https://apumiaaifund.github.io/certified-payroll-guard-demo/">Live Demo &nearr;</a> &bull; <a href="https://app.lava.top/products/69b0e2cf-3d84-47ef-b7f3-027cb252e45d">Get Core &nearr;</a></div>
+ColdChain Ledger ($249)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0">US FDA FSMA 204 &amp; Cold-Storage Telemetry Verifier.</p><a href="https://apumiaaifund.github.io/coldchain-fsma204-calculator/" target="_blank" style="color:#38bdf8;font-size:13px">Spoilage Calculator ↗</a> &bull; <a href="https://app.lava.top/products/dc30635a-ffe4-45e8-a135-7734590f6daa" target="_blank" style="color:#10b981;font-size:13px">Get Core ↗</a></div><div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px"><b>AgentSpend Firewall ($299)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0">Deterministic AI Agent Budget &amp; Liability Circuit Breaker.</p><a href="https://apumiaaifund.github.io/agent-spend-firewall-calculator/" target="_blank" style="color:#38bdf8;font-size:13px">Spend Calculator ↗</a> &bull; <a href="https://app.lava.top/products/26129651-3b9f-4c0b-aae3-5a8f558e6f9e" target="_blank" style="color:#10b981;font-size:13px">Get Core ↗</a></div><div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px"><b>GrantAudit 2CFR ($299)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0">US Federal &amp; SBIR Grant 2 CFR Part 200 Cost-Allocation Engine.</p><a href="https://apumiaaifund.github.io/grant-audit-2cfr-calculator/" target="_blank" style="color:#38bdf8;font-size:13px">MTDC Calculator ↗</a> &bull; <a href="https://app.lava.top/products/3ca7d525-9932-4a54-af3d-e6e03badc092" target="_blank" style="color:#10b981;font-size:13px">Get Core ↗</a></div><div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px"><b>Orbital-Sim Core ($349)</b><p style="font-size:13px;color:#94a3b8;margin:6px 0">Zero-Heap no_std Rust LEO Satellite Telemetry &amp; Delta-V Verifier.</p><a href="https://apumiaaifund.github.io/orbital-sim-demo/" target="_blank" style="color:#38bdf8;font-size:13px">Live Demo ↗</a> &bull; <a href="https://app.lava.top/products/85de1430-da5b-4665-8d06-62557dc3a04d" target="_blank" style="color:#10b981;font-size:13px">Get Core ↗</a></div></div>
+  <div class="catalog">
+<div class="card"><div class="tag">ZERO-FLOAT • AIR-GAPPED</div><h3>3-Way Match (PO / BOL / Invoice)</h3><p>Exact mass & cent conservation across purchase orders, bills of lading, and vendor invoices.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-3way-match')">Buy License ($299) ↗</button><a class="btn-code" href="https://apumiaaifund.github.io/three-way-match-calculator/" target="_blank">Variance Calculator ↗</a><a class="btn-code" href="https://://github.com" target="_blank">Code</a></div></div>
+<div class="card"><div class="tag">ZERO-FLOAT • AIR-GAPPED</div><h3>Certified Payroll (Davis-Bacon WH-347)</h3><p>Zero-Float prevailing wage & overtime compliance auditor for US government contractors.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-certified-payroll')">Buy License ($299) ↗</button><a class="btn-code" href="https://apumiaaifund.github.io/apumia-smb-autonomy-suite/" target="_blank">Live Demo ↗</a><a class="btn-code" href="https://://github.com" target="_blank">Code</a></div></div>
+<div class="card"><div class="tag">ZERO-FLOAT • AIR-GAPPED</div><h3>HIPAA Offline Claim Scrubber</h3><p>100% air-gapped dental & medical claim validator with zero cloud patient data exposure.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-hipaa-scrubber')">Buy License ($399) ↗</button><a class="btn-code" href="https://apumiaaifund.github.io/apumia-smb-autonomy-suite/" target="_blank">Live Demo ↗</a><a class="btn-code" href="https://://github.com" target="_blank">Code</a></div></div>
+<div class="card"><div class="tag">ZERO-FLOAT • NO_STD RUST</div><h3>SBA Use-of-Proceeds &amp; DSCR Auditor</h3><p>Deterministic integer-cent audit for SBA 7(a)/504 borrowers and CPAs with SHA-256 notary seals.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-sba-audit')">Buy License ($399) ↗</button><a class="btn-demo" href="https://apumiaaifund.github.io/apumia-sba-audit/" target="_blank">Live Demo ↗</a><a class="btn-code" href="https://github.com/apumiaaifund/apumia-sba-audit" target="_blank">Code</a></div></div>
+<div class="card"><div class="tag">ZERO-FLOAT • AIR-GAPPED</div><h3>Basis-Point Merchant Fee Auditor</h3><p>Exact integer basis-point (bps) payment processor & marketplace fee overcharge detector.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-fee-auditor')">Buy License ($249) ↗</button><a class="btn-code" href="https://apumiaaifund.github.io/apumia-smb-autonomy-suite/" target="_blank">Live Demo ↗</a><a class="btn-code" href="https://://github.com" target="_blank">Code</a></div></div>
+
+<div class="card"><div class="tag">ZERO-FLOAT • NO_STD RUST</div><h3>apumia-field-telemetry</h3><p>Offline US small business field checklist, dispatch &amp; compliance telemetry verifier.</p><div class="actions"><button class="btn-grant" onclick="selectGrant('apumia-field-telemetry')">Buy License ($249) ↗</button><a class="btn-code" href="https://://github.com" target="_blank">GitHub</a></div></div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>surveyqa-autopilot (Starter)</h3>
+      <p>100% Automated Survey QA, Deterministic Decimal Quota Math, 500-Respondent Pre-Launch Simulator &amp; SHA-256 Cryptographic Proof for GitHub Actions</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/5c686e06-3d47-4f87-99ad-3c3c0e1526a3" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('surveyqa-autopilot (Starter)')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/surveyqa-autopilot" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>surveyqa-autopilot (Pro)</h3>
+      <p>100% Automated Survey QA, Deterministic Decimal Quota Math, 500-Respondent Pre-Launch Simulator &amp; SHA-256 Cryptographic Proof for GitHub Actions</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/723f8cbd-ff84-4d4a-aa30-83c15cf46400" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('surveyqa-autopilot (Pro)')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/surveyqa-autopilot" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-mcp-guard ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/65b983c6-48ee-4b7b-b9c8-659517cd4c43" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-mcp-guard')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-mcp-guard" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>zero-float-ledger ($199)</h3>
+      <p>APUMIA Zero-Float Rust Double-Entry Ledger — Interactive IEEE 754 Drift Sandbox</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/442e884c-83b5-4e0e-a9c4-6c6bc194711b" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('zero-float-ledger')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/zero-float-ledger" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-bp-2026 ($199)</h3>
+      <p>APUMIA-BP-2026: Deterministic Business Plan, Feasibility Study &amp; Notary AI Seal Sandbox</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/d84a01cd-2001-4a64-bae1-037347fdbe58" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-bp-2026')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-bp-2026" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-credit-risk ($199)</h3>
+      <p>APUMIA Credit &amp; IFRS 13 Rust Audit Core — Interactive CVA &amp; Basel III Sandbox</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/f89a0c7b-399e-4c48-a370-36943be3599b" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-credit-risk')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-credit-risk" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-sentinel-bot ($199)</h3>
+      <p>APUMIA Sentinel Bot: Autonomous Telegram &amp; Slack MCP/AI Compliance Guard</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/7817ed00-994b-43bf-87b6-fc2f168cb2ef" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-sentinel-bot')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-sentinel-bot" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>pqc-migration ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/852d8dc0-97bd-4502-9a72-b5a63b1e44b9" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('pqc-migration')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/pqc-migration" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>neurosymbolic-guard ($199)</h3>
+      <p>APUMIA Deterministic Execution &amp; Verification Suite</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/2d1db745-8d6b-4c73-b5ea-bf5834d5a3fa" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('neurosymbolic-guard')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/neurosymbolic-guard" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-us-equities ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/cadd8037-b156-4202-aa64-d2a94525a902" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-us-equities')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-us-equities" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>code-quality-agent ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/c01021ef-2915-4fdb-bf5a-ec7a7f33d8f7" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('code-quality-agent')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/code-quality-agent" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>vc-leader ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/84aa80a7-48e9-4a2f-b755-a10f9599c13e" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('vc-leader')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/vc-leader" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>smart-router-gre ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/c80d7748-a7af-4a52-9fa0-b2477c654e83" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('smart-router-gre')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/smart-router-gre" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-finance-extract ($199)</h3>
+      <p>Interactive suite: apumia_finance_extract — Rust audit module for accounting journal + financial ratios (v2.3).</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/4738b7e3-805b-4350-9803-86902c8fd8f3" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-finance-extract')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-finance-extract" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-trust ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/6f4aafd2-5d92-43ed-8480-55d9536f7e7e" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-trust')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-trust" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-resiliency ($199)</h3>
+      <p>Interactive suite: apumia_resiliency — 14/14 invariants, stress-tested.</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/e180b378-2eab-4499-ba06-e0e989a6fcac" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-resiliency')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-resiliency" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>cargowise ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/99f337c0-186b-45a4-b95f-508e488664a9" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('cargowise')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/cargowise" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>quote-pulse-demo ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/156bb2f1-d134-4852-a4a1-c25b404ff556" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('quote-pulse-demo')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/quote-pulse-demo" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>estate-portal-demo ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/6fe9bd61-ac11-418a-9636-a3a9896e0d63" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('estate-portal-demo')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/estate-portal-demo" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>pumpdue-demo ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/66985433-a248-4394-8b6c-2cb41dd4b014" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('pumpdue-demo')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/pumpdue-demo" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-dqg ($199)</h3>
+      <p>APUMIA Deterministic Verification Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/e5d00373-f814-47b0-9eb1-af33be437905" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-dqg')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-dqg" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-credit ($199)</h3>
+      <p>Interactive suite: apumia_credit — WACC, Merton-KMV, IFRS 13 Level 3, ECB 90d/UTP. PROVEN 8/8.</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/8ba44686-a1b5-49c0-86b8-8a227f37e7cb" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-credit')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-credit" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>apumia-defi-guard ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/519c4883-9dc9-4d4d-9f19-7e7f4355a75a" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('apumia-defi-guard')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/apumia-defi-guard" target="_blank">GitHub</a>
+      </div>
+    </div>
+<div class="card">
+      <div class="tag">ZERO-FLOAT • AUTONOMOUS</div>
+      <h3>aegis-nist ($199)</h3>
+      <p>Deterministic Zero-Float Autonomous Infrastructure Module</p>
+      <div class="actions">
+        <a class="btn-buy" href="https://app.lava.top/products/eddd68c6-5ee6-4e68-90cb-5685737d254b" target="_blank">Buy Commercial License ($199) ↗</a>
+        <button class="btn-grant" onclick="selectGrant('aegis-nist')">Custom Pilot</button>
+        <a class="btn-code" href="https://github.com/apumiaaifund/aegis-nist" target="_blank">GitHub</a>
+      </div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>LienClock Construction Lien & Notice Deadline Engine ($299)</h3><p>Zero-Float statutory mechanic's lien notice, preliminary 20-day filing & waiver deadline auditor across 50 US states.</p><a class="btn-buy" href="https://app.lava.top/products/5004d323-3fbd-48c1-ba4b-f5639deda6ed" target="_blank">Buy Commercial License ($299) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/lienclock-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>Year-End Section 179 & 1099-NEC Tax Shield ($249)</h3><p>Zero-Float IRC Section 179 equipment depreciation, bonus depreciation & 1099-NEC threshold verifier.</p><a class="btn-buy" href="https://app.lava.top/products/e72dd355-94b0-4f12-913f-f624a401971e" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/year-end-tax-shield-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>AI Act & NIST RMF Compliance Core ($399)</h3><p>Zero-Float EU AI Act Art. 9–15 & NIST AI RMF 1.0 conformity assessment and technical dossier engine.</p><a class="btn-buy" href="https://app.lava.top/products/84b5b45a-92e2-4e83-a6fa-8a15eb008f2e" target="_blank"><a href="https://apumiaaifund.github.io/trust/" target="_blank" style="margin-right:10px;color:#38bdf8;font-weight:600;">Live Dossier Builder &nearr;</a> &bull; Buy Commercial License ($399) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/aiact-nist-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>Notary AI Edge Proof & Hash Registry ($249)</h3><p>Self-sovereign SHA-256 document sealing, RFC 3161 timestamping & immutable audit trail core.</p><a class="btn-buy" href="https://app.lava.top/products/c5d55be4-beb8-483c-a5f3-ff94f166b6ed" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/notary-ai-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>APUMIA Double-Entry Finance Journal Core ($249)</h3><p>Deterministic 28-digit Decimal general ledger, trial balance & GAAP/IFRS close verifier.</p><a class="btn-buy" href="https://app.lava.top/products/34de7c9c-63f3-481d-a41a-0b628124e997" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/apumia-finance-journal-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>Formula Conformance & Spreadsheet Audit Checker ($249)</h3><p>Static AST & integer-cent invariant checker for mission-critical Excel & financial model formulas.</p><a class="btn-buy" href="https://app.lava.top/products/1af5b507-3b89-4b1c-8a40-6bb32d45c2c4" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/formula-conformance-checker-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>AI Audit Trail & Deterministic Log Verifier ($299)</h3><p>Cryptographic chain-of-custody logger for autonomous LLM tool calls, prompts & outputs.</p><a class="btn-buy" href="https://app.lava.top/products/feca7845-22e0-4075-9d5f-3824873dcf87" target="_blank">Buy Commercial License ($299) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/ai-audit-trail-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>GreaseFlow EPA FOG & Restaurant Compliance ($249)</h3><p>Zero-Float municipal grease-trap pumping interval, manifest & EPA FOG fine-prevention tracker.</p><a class="btn-buy" href="https://app.lava.top/products/ded99e1f-1a11-4037-bfe9-75bbe39dbfbe" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/grease-flow-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>RolloffGuard Fleet & Dumpster Weight/Overload Auditor ($299)</h3><p>Zero-Float DOT axle-weight, landfill tonnage reconciliation & municipal haulage billing verifier.</p><a class="btn-buy" href="https://app.lava.top/products/c1376fe8-a6a6-4b8b-b5a3-e13d88dc556b" target="_blank">Buy Commercial License ($299) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/rolloff-guard-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>HoodGuard NFPA 96 Commercial Kitchen Exhaust Auditor ($249)</h3><p>Zero-Float NFPA 96 hood cleaning schedule, fire-marshal inspection log & insurer proof engine.</p><a class="btn-buy" href="https://app.lava.top/products/3bc191fc-49b3-49aa-9d0c-5c4f8c062b0e" target="_blank">Buy Commercial License ($249) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/hood-guard-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>SuperUX v53 Deterministic UI & State Verifier ($199)</h3><p>Zero-drift finite-state frontend verification & deterministic audit UI engine.</p><a class="btn-buy" href="https://app.lava.top/products/fb69bc19-d2d7-48b4-9e6c-7260f1d61092" target="_blank">Buy Commercial License ($199) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/superux-v53-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT • COMMERCIAL LICENSE</span><h3>APUM Markets v5 Execution & Risk Core ($349)</h3><p>Deterministic integer-tick orderbook risk, margin & slippage invariant verifier.</p><a class="btn-buy" href="https://app.lava.top/products/8d6a6281-dad6-4790-899a-02256029097c" target="_blank">Buy Commercial License ($349) &nearr;</a> &bull; <a href="https://github.com/apumiaaifund/apum-markets-v5-core" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; US DOD CMMC 2.0</span><h3>CMMC 2.0 &amp; NIST SP 800-171 SPRS Score Engine ($399)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) DoD SPRS (-203..+110 i64) scoring &amp; POA&amp;M eligibility invariant verifier.</p><a class="btn-buy" href="https://app.lava.top/products/b1ca88ae-ac51-48a0-824f-a490ddce8903" target="_blank">Buy Commercial License ($399) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/cmmc-sprs-calculator/" style="color:#94a3b8;font-size:13px">SPRS Calculator</a> &bull; <a href="https://github.com/apumiaaifund/cmmc-nist-800-171-sprs" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ENTERPRISE BUNDLE &bull; 3-IN-1 EU SUITE</span><h3>EU Regulatory Triad (EU AI Act + DORA/NIS2 + CBAM) ($999)</h3><p>Complete Zero-Float Rust &amp; Python compliance stack for EU AI Act Art. 12/99, DORA/NIS2 ICT SLAs, and CBAM border carbon reporting.</p><a class="btn-buy" href="https://app.lava.top/products/45e8819e-9263-41ce-8df1-66c537bc26e7" target="_blank">Buy Enterprise Bundle ($999) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/eu-ai-act-dossier/" style="color:#94a3b8;font-size:13px">EU Dossier</a> &bull; <a href="https://github.com/apumiaaifund/dora-nis2-ict-ledger" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; EU MARITIME ETS</span><h3>FuelEU Maritime &amp; EU ETS Carbon Ledger ($499)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) EU Reg. 2023/1805 microgram/MJ GHG intensity &amp; EUR 2,400/t VLSFO penalty engine.</p><a class="btn-buy" href="https://app.lava.top/products/fc8533f6-adc6-4c19-aaff-7fd115c76e52" target="_blank">Buy Commercial License ($499) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/fueleu-maritime-calculator/" style="color:#94a3b8;font-size:13px">FuelEU Calculator</a> &bull; <a href="https://github.com/apumiaaifund/maritime-fuelex-eu-ets-ledger" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; US M&amp;A / IRC 409A</span><h3>ESOP &amp; IRC 409A M&amp;A Waterfall Conservation Engine ($449)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) exact integer-cent M&amp;A liquidation waterfall &amp; ESOP cap-table conservation prover.</p><a class="btn-buy" href="https://app.lava.top/products/cac321b1-4e1d-4184-9ccf-d9e3e16a7bde" target="_blank">Buy Commercial License ($449) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/esop-409a-waterfall-calculator/" style="color:#94a3b8;font-size:13px">Waterfall Calculator</a> &bull; <a href="https://github.com/apumiaaifund/esop-409a-cap-table-conservation" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">COMMERCIAL B2B BUNDLE &bull; 3-IN-1 US SUITE</span><h3>US M&amp;A, Cap Table &amp; CPA Closing Suite ($999)</h3><p>Complete Zero-Float Rust &amp; Python stack for ESOP/409A M&amp;A waterfall conservation, 1.25x DSCR due diligence, and Year-End Sec. 179/1099-NEC.</p><a class="btn-buy" href="https://app.lava.top/products/c1cce598-eb3c-4d5e-8ffb-276ccceca70f" target="_blank">Buy Commercial Bundle ($999) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/esop-409a-waterfall-calculator/" style="color:#94a3b8;font-size:13px">Waterfall Calculator</a> &bull; <a href="https://github.com/apumiaaifund/esop-409a-cap-table-conservation" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; US COMMERCIAL REAL ESTATE</span><h3>IRC 1031 Real Estate Exchange &amp; Escrow Conservation Ledger ($499)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) US IRC &sect;1031 45/180-day deadline &amp; integer-cent taxable boot escrow verifier.</p><a class="btn-buy" href="https://app.lava.top/products/39f2d74f-733f-4dbf-aeae-bb8d6eb6c37c" target="_blank">Buy Commercial License ($499) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/irc-1031-exchange-calculator/" style="color:#94a3b8;font-size:13px">1031 Calculator</a> &bull; <a href="https://github.com/apumiaaifund/real-estate-1031-exchange-ledger" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; B2B SAAS / CPA AUDIT</span><h3>ASC 606 &amp; IFRS 15 SaaS Revenue Recognition Engine ($499)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) multi-element SaaS contract SSP allocation &amp; deferred revenue cent-conservation engine.</p><a class="btn-buy" href="https://app.lava.top/products/7ed0fa01-104e-43f5-a608-3b0e5bf99637" target="_blank">Buy Commercial License ($499) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/asc606-saas-revenue-calculator/" style="color:#94a3b8;font-size:13px">ASC 606 Calculator</a> &bull; <a href="https://github.com/apumiaaifund/saas-asc606-revenue-recognition" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-PII &bull; US HEALTHCARE 340B / PBM</span><h3>US Healthcare 340B Drug Pricing &amp; PBM Rebate Auditor ($599)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) air-gapped 340B ceiling price &amp; PBM rebate variance reconciliation engine.</p><a class="btn-buy" href="https://app.lava.top/products/f259679a-75f1-4304-8d52-9ce20015fae9" target="_blank">Buy Commercial License ($599) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/healthcare-340b-rebate-calculator/" style="color:#94a3b8;font-size:13px">340B Calculator</a> &bull; <a href="https://github.com/apumiaaifund/clinical-trial-340b-rebate-auditor" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">HEALTHCARE B2B BUNDLE &bull; 3-IN-1 ZERO-PII SUITE</span><h3>US Healthcare &amp; Clinic Compliance Suite ($899)</h3><p>Complete air-gapped Zero-PII &amp; Zero-Float stack for 340B PBM rebate reconciliation, 45 CFR 164.502(e) HIPAA-BAA penalties, and offline claim scrubbing.</p><a class="btn-buy" href="https://app.lava.top/products/0109083c-f576-4163-a60a-e45cc9ef0e3f" target="_blank">Buy Commercial Bundle ($899) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/healthcare-340b-rebate-calculator/" style="color:#94a3b8;font-size:13px">340B Calculator</a> &bull; <a href="https://github.com/apumiaaifund/clinical-trial-340b-rebate-auditor" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div class="card"><span class="badge">ZERO-FLOAT &bull; EU DORA / NIS2</span><h3>DORA &amp; NIS2 ICT Third-Party Risk &amp; Incident Ledger ($499)</h3><p>Rust 2021 (#![forbid(unsafe_code)]) EU DORA Art. 19 4h/72h/30d incident SLA &amp; basis-point ICT vendor concentration engine.</p><a class="btn-buy" href="https://app.lava.top/products/422335fe-d204-4a03-bb70-4ad9344e321d" target="_blank">Buy Commercial License ($499) &nearr;</a> &bull; <a href="https://apumiaaifund.github.io/dora-nis2-sla-calculator/" style="color:#94a3b8;font-size:13px">SLA Calculator</a> &bull; <a href="https://github.com/apumiaaifund/dora-nis2-ict-ledger" target="_blank" style="color:#94a3b8;font-size:13px">GitHub</a></div>
+<div style="margin-top:28px"></div>
+<div id="grant" class="grant-box">
+    <div class="tag" style="color:var(--accent)">CUSTOM WORKFLOW AUDIT &amp; BANK-READY FEASIBILITY PLAN</div>
+    <h2 style="margin:6px 0 8px"><!-- CARE_FOCUS_START --><div style="border:1px solid #10b98144;background:#071521;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px"><strong style="color:#10b981">Live Care Radar Focus:</strong> Deepening tools right now for <span>_aiact_nist_auditor_demo_, _year_end_tax_shield_demo_, _carbon_cbam_ledger_demo_</span></div><!-- CARE_FOCUS_END -->
+We Are Beside You: Co-Creating Clarity of Attention &amp; Household Prosperity</h2>
+    <p style="color:var(--muted);margin:0">Tell us which manual workflow slows down your business. Once verified, our edge notary records your operational problem for our R&D roadmap and immediately issues a free <code>apumia_grant_...</code> license key.</p>
+    <div class="grid-form">
+      <input id="g_company" placeholder="US Business / Company Name (e.g., Apex Builders LLC)">
+      <input id="g_email" type="email" placeholder="Work Email (e.g., ops@apexbuilders.com)">
+      <select id="g_product" style="grid-column:1/-1">
+<option value="apumia-3way-match">3-Way Match (PO / BOL / Invoice)</option>
+<option value="apumia-certified-payroll">Certified Payroll (Davis-Bacon WH-347)</option>
+<option value="apumia-hipaa-scrubber">HIPAA Offline Claim Scrubber</option>
+<option value="apumia-fee-auditor">Basis-Point Merchant Fee Auditor</option>
+<option value="apumia-sba-audit">SBA Use-of-Proceeds & DSCR Auditor</option>
+
+<option value="apumia-field-telemetry">apumia-field-telemetry (Orbital &amp; Field Ops)</option>
+<option value="surveyqa-autopilot (Starter)">surveyqa-autopilot (Starter)</option>
+<option value="surveyqa-autopilot (Pro)">surveyqa-autopilot (Pro)</option>
+<option value="apumia-mcp-guard">apumia-mcp-guard</option>
+<option value="zero-float-ledger">zero-float-ledger</option>
+<option value="apumia-bp-2026">apumia-bp-2026</option>
+<option value="apumia-credit-risk">apumia-credit-risk</option>
+<option value="apumia-sentinel-bot">apumia-sentinel-bot</option>
+<option value="pqc-migration">pqc-migration</option>
+<option value="neurosymbolic-guard">neurosymbolic-guard</option>
+<option value="apumia-us-equities">apumia-us-equities</option>
+<option value="code-quality-agent">code-quality-agent</option>
+<option value="vc-leader">vc-leader</option>
+<option value="smart-router-gre">smart-router-gre</option>
+<option value="apumia-finance-extract">apumia-finance-extract</option>
+<option value="apumia-trust">apumia-trust</option>
+<option value="apumia-resiliency">apumia-resiliency</option>
+<option value="cargowise">cargowise</option>
+<option value="quote-pulse-demo">quote-pulse-demo</option>
+<option value="estate-portal-demo">estate-portal-demo</option>
+<option value="pumpdue-demo">pumpdue-demo</option>
+<option value="apumia-dqg">apumia-dqg</option>
+<option value="apumia-credit">apumia-credit</option>
+<option value="apumia-defi-guard">apumia-defi-guard</option>
+<option value="aegis-nist">aegis-nist</option></select>
+      <textarea id="g_problem" placeholder="Describe your paper or manual workflow bottleneck — we trust you and issue the license immediately..."></textarea>
+<input id="g_capex" placeholder="Target Capital / Loan Amount for Bank Plan (e.g., $75,000)">
+<textarea id="g_goal" placeholder="What development or expansion plan do you need calculated for your bank or auditors? (e.g., SBA loan, fleet/crew expansion)..."></textarea>
+    </div>
+    <button class="submit-grant" onclick="claimGrant()">Verify Problem & Issue Free Grant Key</button>
+    <div id="g_result" style="margin-top:16px"></div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0d1424 0%,#131c31 100%);border:1px solid #f59e0b66;border-radius:14px;padding:26px;margin:28px 0">
+    </div></div>
+</div>
+
+<script>
+function selectGrant(prod) {
+  document.getElementById('g_product').value = prod;
+  document.getElementById('grant').scrollIntoView({ behavior: 'smooth' });
+}
+async function claimGrant() {
+  const out = document.getElementById('g_result');
+  out.innerHTML = '<span style="color:#94a3b8">Verifying problem statement on Cloudflare Edge...</span>';
+  try {
+    const r = await fetch('https://ainotary-edge.apumia-notary.workers.dev/v1/grant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        company: document.getElementById('g_company').value,
+        email: document.getElementById('g_email').value,
+        product: document.getElementById('g_product').value,
+        problem: document.getElementById('g_problem').value, goal: document.getElementById('g_goal').value, capex: document.getElementById('g_capex').value
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      out.innerHTML = '<div style="color:#f87171;font-weight:bold">' + (data.error || 'Validation failed') + '</div>';
+      return;
+    }
+    const roi = data.econ ? `<br>Projected Lift: <b style="color:#10b981">$${data.econ.yr.toLocaleString()}/yr</b> • Bank DSCR: <b>${data.econ.dscr}x</b>` : ''; const pbtn = data.plan_url ? `<div style="margin-top:12px"><a href="${data.plan_url}" target="_blank" style="display:inline-block;background:#38bdf8;color:#041e2e;padding:9px 16px;border-radius:7px;text-decoration:none;font-weight:800;font-size:13px">📊 Open Free Bank &amp; Auditor Business Plan (APUMIA-BP-2026) ↗</a></div>` : ''; out.innerHTML = '<div style="background:#060913;border:1px solid #10b981;padding:18px;border-radius:8px"><b style="color:#10b981">✅ Granted on Unconditional Trust!</b><br>License Key: <code style="color:#38bdf8;font-size:15px">' + data.api_key + '</code>' + roi + pbtn + '</div>';
+  } catch (e) {
+    out.innerHTML = '<div style="color:#f87171">Network error: ' + e + '</div>';
+  }
+}
+</script>
+<script src="/apumia-care-pulse.js"></script>
+<div style="max-width:1120px;margin:24px auto 36px;padding-top:16px;border-top:1px solid #1e293b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#64748b">
+  <p style="max-width:780px;margin:10px auto 14px;font-size:12px;line-height:1.5;color:#94a3b8"><strong>Methodology &amp; Governance Note:</strong> Engineered from an executive sign-off perspective—grounded in a Business School degree in Accounting &amp; Audit and a historical EEC (European Economic Community) International Standards Accountant certificate. Built as a zero-drift mathematical safeguard for business owners, not a substitute for a licensed CPA opinion.</p>
+<span>&copy; 2026 APUMIA SMB &amp; CPA Audit Hub &bull; Zero-Float Deterministic Infrastructure</span>
+  <span><a href="press-releases/" style="color:#94a3b8;text-decoration:none">Press Room &amp; Media Kit &nearr;</a> &bull; <a href="cpa-audit-desk/" style="color:#94a3b8;text-decoration:none">CPA Year-End Desk &nearr;</a> &bull; <a href="/space/" style="color:#64748b;text-decoration:none">APUMIA Space Charter</a></span>
+</div>
+</body>
+</html>
